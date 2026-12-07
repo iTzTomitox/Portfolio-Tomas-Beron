@@ -1,4 +1,4 @@
-// Testimonios: dos filas de tarjetas de vidrio que se desplazan solas
+// Testimonios: una fila de tarjetas de vidrio que se desplaza sola
 
 .marquee {
   position: relative;
@@ -18,15 +18,14 @@
     z-index: -1;
     inset: 10% 5%;
     background:
-      radial-gradient(30% 60% at 20% 30%, var(--glow-1), transparent 70%),
-      radial-gradient(30% 60% at 75% 70%, var(--glow-2), transparent 70%),
-      radial-gradient(25% 50% at 50% 50%, color-mix(in srgb, var(--c-cyan) 18%, transparent), transparent 70%);
-    filter: blur(30px);
+      radial-gradient(40% 70% at 25% 50%, color-mix(in srgb, var(--glow-1) 45%, transparent), transparent 70%),
+      radial-gradient(40% 70% at 75% 50%, color-mix(in srgb, var(--glow-2) 45%, transparent), transparent 70%);
+    filter: blur(40px);
   }
 }
 
 .marquee__row {
-  --duration: 70s;
+  --duration: 110s;
   overflow: hidden;
 
   &:hover .marquee__track,
@@ -40,10 +39,6 @@
   align-items: stretch;
   width: max-content;
   animation: marquee var(--duration) linear infinite;
-
-  .marquee__row--reverse & {
-    animation-direction: reverse;
-  }
 }
 
 .marquee__copy {
@@ -64,8 +59,8 @@
   flex-direction: column;
   gap: 20px;
   flex: none;
-  width: clamp(290px, 30vw, 420px);
-  // Misma altura en las dos filas: main.js iguala --quote-h a la tarjeta más alta
+  width: clamp(300px, 34vw, 460px);
+  // Misma altura en toda la fila: main.js iguala --quote-h a la tarjeta más alta
   min-height: var(--quote-h, auto);
   margin-right: 14px;
   padding: clamp(20px, 2.4vw, 26px);
