@@ -41,18 +41,19 @@
     items.forEach((el) => el.classList.add('is-in'));
   }
 
-  // Recomendaciones: todas las tarjetas con la altura de la más alta
-  const marquee = document.querySelector('.marquee');
-  if (marquee) {
-    const equalize = () => {
-      marquee.style.removeProperty('--quote-h');
-      const max = Math.max(...[...marquee.querySelectorAll('.quote')].map((q) => q.offsetHeight));
-      marquee.style.setProperty('--quote-h', max + 'px');
-    };
-    equalize();
-    window.addEventListener('load', equalize);
-    window.addEventListener('resize', equalize);
-    if (document.fonts) document.fonts.ready.then(equalize);
+  // Recomendaciones: grilla recortada con botón para ver todas
+  const quotes = document.querySelector('.quotes-clip');
+  const more = document.querySelector('.quotes__more');
+  if (quotes && more) {
+    const btn = more.querySelector('button');
+    quotes.classList.add('is-collapsed');
+    more.hidden = false;
+    btn.addEventListener('click', () => {
+      const open = quotes.classList.toggle('is-collapsed') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+      if (!open) document.getElementById('recomendaciones').scrollIntoView({ behavior: 'smooth' });
+    });
   }
 
   // YouTube: carga el iframe recién cuando se hace clic

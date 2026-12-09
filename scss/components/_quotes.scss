@@ -1,54 +1,40 @@
-// Testimonios: una fila de tarjetas de vidrio que se desplaza sola
+// Testimonios: grilla tipo mosaico de tarjetas de vidrio, recortada con un botón para ver todas
 
-.marquee {
+.quotes {
   position: relative;
   isolation: isolate;
-  display: grid;
-  gap: 14px;
-  overflow: hidden;
-  padding-block: 8px;
-  // Bordes que se desvanecen a los costados
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  columns: 3 300px;
+  column-gap: 14px;
 
   // Luces de color detrás del vidrio
   &::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 10% 5%;
+    inset: 5% 0;
     background:
-      radial-gradient(40% 70% at 25% 50%, color-mix(in srgb, var(--glow-1) 45%, transparent), transparent 70%),
-      radial-gradient(40% 70% at 75% 50%, color-mix(in srgb, var(--glow-2) 45%, transparent), transparent 70%);
+      radial-gradient(40% 40% at 20% 30%, color-mix(in srgb, var(--glow-1) 45%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 80% 70%, color-mix(in srgb, var(--glow-2) 45%, transparent), transparent 70%);
     filter: blur(40px);
+    pointer-events: none;
   }
 }
 
-.marquee__row {
-  --duration: 210s;
+// Recortada: muestra las primeras filas y se desvanece hacia abajo
+.quotes-clip.is-collapsed {
+  max-height: 980px;
   overflow: hidden;
-
-  &:hover .marquee__track,
-  &:focus-within .marquee__track {
-    animation-play-state: paused;
-  }
+  mask-image: linear-gradient(#000 70%, transparent);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
 }
 
-.marquee__track {
+.quotes__more {
   display: flex;
-  align-items: stretch;
-  width: max-content;
-  animation: marquee var(--duration) linear infinite;
-}
+  justify-content: center;
+  margin-top: 24px;
 
-.marquee__copy {
-  display: flex;
-  align-items: stretch;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  &[hidden] {
+    display: none;
   }
 }
 
@@ -57,18 +43,15 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  flex: none;
-  width: clamp(300px, 34vw, 460px);
-  // Misma altura en toda la fila: main.js iguala --quote-h a la tarjeta más alta
-  min-height: var(--quote-h, auto);
-  margin-right: 14px;
-  padding: clamp(20px, 2.4vw, 26px);
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: clamp(20px, 2.4vw, 24px);
   border-radius: var(--radius-lg);
   background: var(--glass-fill);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.6);
+  break-inside: avoid;
 
   // Borde iridiscente, el mismo de las carpetas de Trabajos
   &::before {
@@ -88,8 +71,6 @@
     position: relative;
     display: grid;
     gap: 10px;
-    flex: 1;
-    align-content: start;
     padding-top: 30px;
     font-size: 0.95rem;
     line-height: 1.6;
@@ -115,28 +96,6 @@
     padding-top: 16px;
     border-top: 1px solid var(--line);
   }
-
-  // Tarjeta destacada: vidrio teñido con el naranja de acento
-  &--accent {
-    --glass-fill: linear-gradient(150deg, rgba(255, 138, 76, 0.55), rgba(217, 69, 15, 0.4) 60%, rgba(255, 106, 43, 0.45));
-    color: #fff;
-
-    blockquote {
-      color: rgba(255, 255, 255, 0.95);
-
-      &::before {
-        color: #fff;
-      }
-    }
-
-    figcaption {
-      border-top-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .quote__who span {
-      color: rgba(255, 255, 255, 0.8);
-    }
-  }
 }
 
 [data-theme="light"] .quote {
@@ -145,10 +104,6 @@
 
   &::before {
     background: linear-gradient(120deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.03) 40%, rgba(120, 160, 255, 0.25) 60%, rgba(0, 0, 0, 0.08));
-  }
-
-  &--accent {
-    --glass-fill: linear-gradient(150deg, rgba(255, 138, 76, 0.9), rgba(217, 69, 15, 0.85) 60%, rgba(255, 106, 43, 0.88));
   }
 }
 
@@ -188,31 +143,5 @@ span.quote__avatar {
   span {
     font-size: 0.85rem;
     color: var(--muted);
-  }
-}
-
-// Sin animación: las filas se recorren deslizando y la copia se oculta
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .marquee__row {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-inline: var(--gutter);
-  }
-
-  .marquee__track {
-    animation: none;
-  }
-
-  .marquee__copy {
-    display: none;
-  }
-
-  .quote {
-    scroll-snap-align: start;
   }
 }
