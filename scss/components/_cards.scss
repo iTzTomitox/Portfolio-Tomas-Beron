@@ -252,6 +252,7 @@ a.work-card:hover h3::after {
     letter-spacing: -0.04em;
     line-height: 1;
     color: var(--accent);
+    font-variant-numeric: tabular-nums;
   }
 }
 
