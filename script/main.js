@@ -41,6 +41,35 @@
     items.forEach((el) => el.classList.add('is-in'));
   }
 
+  // Números que se cuentan de a poco al aparecer en pantalla
+  const counters = document.querySelectorAll('[data-count]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (counters.length && 'IntersectionObserver' in window && !calm) {
+    const run = (el) => {
+      const end = Number(el.dataset.count);
+      const time = 1200 + Math.min(end, 100) * 8;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min((now - start) / time, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          run(entry.target);
+          co.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => {
+      el.textContent = '0';
+      co.observe(el);
+    });
+  }
+
   // Recomendaciones: grilla recortada con botón para ver todas
   const quotes = document.querySelector('.quotes-clip');
   const more = document.querySelector('.quotes__more');
