@@ -135,3 +135,38 @@
     font-size: 0.85rem;
   }
 }
+
+// Bloque de descarga del CV (inicio y contacto)
+.cv-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 16px;
+  padding: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+
+  p {
+    max-width: 560px;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .btn-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.section--cv {
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: 0;
+}
