@@ -45,13 +45,15 @@
   const counters = document.querySelectorAll('[data-count]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (counters.length && 'IntersectionObserver' in window && !calm) {
-    const run = (el) => {
-      const end = Number(el.dataset.count);
+    // El número real queda en el HTML (lo leen Google y los lectores de pantalla);
+    // la animación corre en una copia que solo se ve.
+    const run = (show) => {
+      const end = Number(show.dataset.end);
       const time = 1200 + Math.min(end, 100) * 8;
       const start = performance.now();
       const step = (now) => {
         const t = Math.min((now - start) / time, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+        show.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -65,8 +67,13 @@
       });
     }, { threshold: 0.6 });
     counters.forEach((el) => {
-      el.textContent = '0';
-      co.observe(el);
+      const show = document.createElement('span');
+      show.setAttribute('aria-hidden', 'true');
+      show.dataset.end = el.dataset.count;
+      show.textContent = '0';
+      el.classList.add('visually-hidden');
+      el.after(show);
+      co.observe(show);
     });
   }
 
