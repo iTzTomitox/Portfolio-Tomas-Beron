@@ -354,6 +354,24 @@
   }
 }
 
+// El showreel ocupa todo el ancho de la grilla
+.video-item--showreel {
+  grid-column: 1 / -1;
+}
+
+// Videos verticales (9:16): más angostos y centrados
+.video--vertical {
+  aspect-ratio: 9 / 16;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.video-item--vertical figcaption {
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
 // Página de gracias después de enviar el formulario
 .thanks {
   min-height: 70vh;
