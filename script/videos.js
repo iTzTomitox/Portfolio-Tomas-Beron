@@ -4,7 +4,8 @@
 //   link:     el link de YouTube (youtu.be/..., youtube.com/watch?v=... o youtube.com/shorts/...)
 //   es / en:  el título corto en español y en inglés
 //   showreel: true en el showreel, para que vaya arriba y a todo el ancho (opcional)
-//   vertical: true si el video es vertical, 9:16 (opcional; los links de /shorts/ ya lo son)
+//   vertical: true si el video es vertical, 9:16 (opcional; los links de /shorts/ ya lo son).
+//             Los verticales van juntos en una grilla compacta, debajo del showreel.
 //
 // Ejemplo:
 //   { link: 'https://youtu.be/XXXXXXXXXXX', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
@@ -52,15 +53,36 @@ const VIDEOS = [
 
   if (!items.length) return;
 
+  // Tres grupos: el showreel arriba y grande, los verticales en una grilla
+  // compacta de varias columnas y los horizontales en dos columnas.
+  const groups = {
+    showreel: { cls: 'videos videos--showreel', items: [] },
+    vertical: { cls: 'videos videos--vertical', items: [] },
+    horizontal: { cls: 'videos', items: [] },
+  };
   items.forEach((v) => {
+    v.isVertical = !v.showreel && (v.vertical || /\/shorts\//.test(v.link));
+    groups[v.showreel ? 'showreel' : v.isVertical ? 'vertical' : 'horizontal'].items.push(v);
+  });
+
+  // Miniatura en la mejor calidad disponible: prueba de mayor a menor y se queda con la primera que exista
+  const setThumb = (img, id, names) => {
+    let i = 0;
+    const next = () => { img.src = 'https://i.ytimg.com/vi/' + id + '/' + names[i++] + '.jpg'; };
+    img.addEventListener('error', () => { if (i < names.length) next(); });
+    // YouTube a veces devuelve una imagen gris de 120 px en vez de un error
+    img.addEventListener('load', () => { if (img.naturalWidth <= 120 && i < names.length) next(); });
+    next();
+  };
+
+  const card = (v) => {
     const title = (en ? v.en : v.es) || v.es || v.en || 'Video';
-    const vertical = v.vertical || /\/shorts\//.test(v.link);
 
     const fig = document.createElement('figure');
-    fig.className = 'video-item reveal' + (v.showreel ? ' video-item--showreel' : '') + (vertical ? ' video-item--vertical' : '');
+    fig.className = 'video-item reveal' + (v.showreel ? ' video-item--showreel' : '') + (v.isVertical ? ' video-item--vertical' : '');
 
     const btn = document.createElement('button');
-    btn.className = 'video' + (vertical ? ' video--vertical' : '');
+    btn.className = 'video' + (v.isVertical ? ' video--vertical' : '');
     btn.type = 'button';
     btn.dataset.youtube = v.id;
     btn.setAttribute('aria-label', (en ? 'Play the video ' : 'Reproducir el video ') + title + (en ? ' on YouTube' : ' en YouTube'));
@@ -69,15 +91,15 @@ const VIDEOS = [
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.width = 480;
-    img.height = 360;
-    const hq = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
-    if (v.showreel) {
-      // El showreel va grande: probamos la miniatura en alta y, si no existe, la normal
-      img.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
-      img.addEventListener('error', () => { img.src = hq; }, { once: true });
+    if (v.isVertical) {
+      // oardefault es la miniatura en su formato original (1080 × 1920 en los Shorts)
+      img.width = 1080;
+      img.height = 1920;
+      setThumb(img, v.id, ['oardefault', 'maxresdefault', 'sddefault', 'hqdefault']);
     } else {
-      img.src = hq;
+      img.width = 1280;
+      img.height = 720;
+      setThumb(img, v.id, ['maxresdefault', 'sddefault', 'hqdefault']);
     }
 
     const play = document.createElement('span');
@@ -97,7 +119,15 @@ const VIDEOS = [
     cap.append(strong, link);
 
     fig.append(btn, cap);
-    list.append(fig);
+    return fig;
+  };
+
+  Object.values(groups).forEach((g) => {
+    if (!g.items.length) return;
+    const wrap = document.createElement('div');
+    wrap.className = g.cls;
+    g.items.forEach((v) => wrap.append(card(v)));
+    list.append(wrap);
   });
 
   const section = list.closest('section');

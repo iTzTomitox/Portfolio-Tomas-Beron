@@ -68,7 +68,7 @@ Los videos de la sección "Edición y motion" (página audiovisual, en español 
 { link: 'https://youtu.be/XXXXXXXXXXX', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
 ```
 
-`showreel: true` lo pone arriba y a todo el ancho, y `vertical: true` lo muestra en 9:16 (los links de `/shorts/` ya se toman como verticales). El reproductor de YouTube se carga recién cuando se hace clic. Si la lista está vacía, la sección no aparece.
+`showreel: true` lo pone arriba y a todo el ancho, y `vertical: true` lo muestra en 9:16 (los links de `/shorts/` ya se toman como verticales). Los verticales van juntos en una grilla de 4 columnas (3 en tablet y 2 en celular), y los horizontales en dos columnas debajo. Las miniaturas se cargan en la mejor calidad que tenga YouTube. El reproductor de YouTube se carga recién cuando se hace clic. Si la lista está vacía, la sección no aparece.
 
 ### Al publicar una página nueva
 
