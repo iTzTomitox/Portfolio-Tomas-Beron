@@ -213,6 +213,8 @@ const VIDEOS = [
       if (calm) return;
 
       const SPEED = 28; // píxeles por segundo
+      // Los verticales corren de derecha a izquierda y los horizontales al revés
+      const dir = wide ? -1 : 1;
       const setWidth = () => (loop ? track.scrollWidth / copies : 0);
       if (loop) track.scrollLeft = setWidth();
       let pos = track.scrollLeft;
@@ -303,7 +305,7 @@ const VIDEOS = [
           if (Math.abs(target - pos) < 0.5) { pos = target; target = null; }
           track.scrollLeft = pos;
         } else if (!hover && !focus && !drag && !playing && visible && !document.hidden && now > holdUntil) {
-          pos += SPEED * dt / 1000;
+          pos += dir * SPEED * dt / 1000;
           track.scrollLeft = pos;
         }
 
