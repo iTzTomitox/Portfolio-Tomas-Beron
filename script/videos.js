@@ -11,6 +11,7 @@
 //
 // Si la lista está vacía, la sección no se muestra.
 const VIDEOS = [
+  { link: 'https://youtu.be/DTOsL6UOB3Y', es: 'Publicidad en vía pública', en: 'Street billboard ad' },
 ];
 
 (function () {
