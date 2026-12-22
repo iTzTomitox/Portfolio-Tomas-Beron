@@ -351,7 +351,7 @@ a.work-card:hover h3::after {
     color: var(--muted);
   }
 
-  // Logo chico de la empresa junto a su nombre
+  // Logo chico de la empresa sobre un cuadradito blanco, igual en ambos temas
   &__logo {
     display: grid;
     place-items: center;
@@ -361,7 +361,7 @@ a.work-card:hover h3::after {
     overflow: hidden;
     border: 1px solid var(--line-strong);
     border-radius: 8px;
-    background: var(--surface-2);
+    background: #fff;
 
     img {
       width: 22px;
@@ -369,21 +369,12 @@ a.work-card:hover h3::after {
       object-fit: contain;
     }
 
-    &--img img {
-      filter: var(--logo-filter);
-    }
-
-    // Logos con fondo blanco propio
-    &--light {
-      background: #fff;
-    }
-
     &--initials {
       font-family: var(--f-mono);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: var(--text);
+      color: #131313;
     }
   }
 
