@@ -248,3 +248,30 @@
     letter-spacing: 0.08em;
   }
 }
+
+// Logos de marca en PNG usados como máscara, para que tomen el color del texto
+.brand__logo {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+
+  &--landking {
+    aspect-ratio: 640 / 170;
+    -webkit-mask-image: url("../assets/img/logo-landking.png");
+    mask-image: url("../assets/img/logo-landking.png");
+  }
+
+  &--kama {
+    max-width: 88px;
+    aspect-ratio: 1;
+    -webkit-mask-image: url("../assets/img/logo-kama.svg");
+    mask-image: url("../assets/img/logo-kama.svg");
+  }
+}
