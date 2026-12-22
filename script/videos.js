@@ -12,6 +12,9 @@
 // Si la lista está vacía, la sección no se muestra.
 const VIDEOS = [
   { link: 'https://youtu.be/KflHm5cljf0', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
+  { link: 'https://youtu.be/1LlD4c6S-Ek', es: 'AlToque · Video promocional 1', en: 'AlToque · Promo video 1', vertical: true },
+  { link: 'https://youtu.be/F-LMcU_u5tk', es: 'AlToque · Video promocional 2', en: 'AlToque · Promo video 2', vertical: true },
+  { link: 'https://youtu.be/mB_ksjvf6Hk', es: 'AlToque · Video promocional 3', en: 'AlToque · Promo video 3', vertical: true },
   { link: 'https://youtu.be/elIlZPSYHtw', es: 'One Piece · Póster animado (fan art)', en: 'One Piece · Animated poster (fan art)', vertical: true },
   { link: 'https://youtu.be/DTOsL6UOB3Y', es: 'One Piece · Mockup en vía pública (fan art)', en: 'One Piece · Street mockup (fan art)' },
 ];
