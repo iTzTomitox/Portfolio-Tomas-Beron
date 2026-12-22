@@ -316,7 +316,7 @@ const VIDEOS = [
         const half = track.clientWidth / 2;
         cards.forEach((item) => {
           const d = Math.max(-1.4, Math.min(1.4, (item.offsetLeft + item.offsetWidth / 2 - pos - half) / half));
-          item.style.transform = 'perspective(1100px) rotateY(' + (-d * 24).toFixed(2) + 'deg) scale(' + (1 + Math.abs(d) * 0.1).toFixed(3) + ')';
+          item.style.transform = 'perspective(1000px) rotateY(' + (-d * 30).toFixed(2) + 'deg) scale(' + (1 + Math.abs(d) * 0.14).toFixed(3) + ')';
         });
       };
       window.addEventListener('resize', () => { shown = null; });
