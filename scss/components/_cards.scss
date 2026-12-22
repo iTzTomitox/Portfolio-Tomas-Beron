@@ -342,9 +342,48 @@ a.work-card:hover h3::after {
   }
 
   &__where {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
     padding-top: 6px;
     text-align: right;
     color: var(--muted);
+  }
+
+  // Logo chico de la empresa junto a su nombre
+  &__logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface-2);
+
+    img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    &--img img {
+      filter: var(--logo-filter);
+    }
+
+    &--initials {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+  }
+
+  &__where:has(.row__logo) {
+    padding-top: 0;
   }
 
   @media (max-width: 760px) {
@@ -352,6 +391,7 @@ a.work-card:hover h3::after {
     padding: 20px;
 
     &__where {
+      justify-content: flex-start;
       text-align: left;
       padding-top: 0;
       order: -1;
