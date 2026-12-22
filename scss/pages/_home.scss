@@ -267,4 +267,11 @@
     -webkit-mask-image: url("../assets/img/logo-landking.png");
     mask-image: url("../assets/img/logo-landking.png");
   }
+
+  &--kama {
+    max-width: 88px;
+    aspect-ratio: 1;
+    -webkit-mask-image: url("../assets/img/logo-kama.svg");
+    mask-image: url("../assets/img/logo-kama.svg");
+  }
 }
