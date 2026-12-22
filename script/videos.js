@@ -22,7 +22,13 @@ const VIDEOS = [
   { link: 'https://youtu.be/XXym7fvvG7g', es: 'Shell Mirvar · Reel 1', en: 'Shell Mirvar · Reel 1', vertical: true },
   { link: 'https://youtu.be/hQOOQGpVY6Q', es: 'Shell Mirvar · Reel 2', en: 'Shell Mirvar · Reel 2', vertical: true },
   { link: 'https://youtu.be/AIp8BzKrBHI', es: 'Shell Mirvar · Reel 3', en: 'Shell Mirvar · Reel 3', vertical: true },
+  { link: 'https://youtu.be/kMPOQ6Ibz3A', es: 'La Hora Feliz · Promo de cumpleaños', en: 'La Hora Feliz · Birthday promo', vertical: true },
+  { link: 'https://youtu.be/QeMGnHlrcOg', es: 'La Hora Feliz · Recorrido', en: 'La Hora Feliz · Venue tour', vertical: true },
+  { link: 'https://youtu.be/YNBZ7gRlfzY', es: 'Buena Tierra · Reel de podcast', en: 'Buena Tierra · Podcast reel', vertical: true },
   { link: 'https://youtu.be/elIlZPSYHtw', es: 'One Piece · Póster animado (fan art)', en: 'One Piece · Animated poster (fan art)', vertical: true },
+  { link: 'https://youtu.be/9ngrdAdD9bk', es: 'Landking y Kama · Video institucional', en: 'Landking & Kama · Corporate video' },
+  { link: 'https://youtu.be/vk2_PI9sqCI', es: 'Landking · Concesionarias 2026', en: 'Landking · Dealerships 2026' },
+  { link: 'https://youtu.be/GO8OiVs0cPw', es: 'AlToque · Video comparativo', en: 'AlToque · Comparison video' },
   { link: 'https://youtu.be/DTOsL6UOB3Y', es: 'One Piece · Mockup en vía pública (fan art)', en: 'One Piece · Street mockup (fan art)' },
 ];
 
