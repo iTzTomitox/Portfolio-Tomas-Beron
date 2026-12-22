@@ -25,10 +25,16 @@ const VIDEOS = [
   { link: 'https://youtu.be/kMPOQ6Ibz3A', es: 'La Hora Feliz · Promo de cumpleaños', en: 'La Hora Feliz · Birthday promo', vertical: true },
   { link: 'https://youtu.be/QeMGnHlrcOg', es: 'La Hora Feliz · Recorrido', en: 'La Hora Feliz · Venue tour', vertical: true },
   { link: 'https://youtu.be/YNBZ7gRlfzY', es: 'Buena Tierra · Reel de podcast', en: 'Buena Tierra · Podcast reel', vertical: true },
+  { link: 'https://youtu.be/n-0aBcR0Vq8', es: "Smoothie's Café Manga · El lugar", en: "Smoothie's Café Manga · The place", vertical: true },
+  { link: 'https://youtu.be/aNg3WeK9SX0', es: "Smoothie's Café Manga · Día del Amigo", en: "Smoothie's Café Manga · Friendship Day", vertical: true },
+  { link: 'https://youtu.be/oxrAuoUVXmg', es: "Smoothie's Café Manga · Resumen del Día del Amigo", en: "Smoothie's Café Manga · Friendship Day recap", vertical: true },
+  { link: 'https://youtu.be/fU8zpI_OBuk', es: "Smoothie's Café Manga · Día de la Niñez", en: "Smoothie's Café Manga · Children's Day", vertical: true },
   { link: 'https://youtu.be/elIlZPSYHtw', es: 'One Piece · Póster animado (fan art)', en: 'One Piece · Animated poster (fan art)', vertical: true },
   { link: 'https://youtu.be/9ngrdAdD9bk', es: 'Landking y Kama · Video institucional', en: 'Landking & Kama · Corporate video' },
   { link: 'https://youtu.be/vk2_PI9sqCI', es: 'Landking · Concesionarias 2026', en: 'Landking · Dealerships 2026' },
   { link: 'https://youtu.be/GO8OiVs0cPw', es: 'AlToque · Video comparativo', en: 'AlToque · Comparison video' },
+  { link: 'https://youtu.be/WLsqpoFEdYo', es: 'El Encuentro · Video de introducción', en: 'El Encuentro · Intro video' },
+  { link: 'https://youtu.be/eYmaHeG8TFA', es: 'Encuentro Canning · Prédica "No te comas las semillas"', en: 'Encuentro Canning · Sermon "No te comas las semillas"' },
   { link: 'https://youtu.be/DTOsL6UOB3Y', es: 'One Piece · Mockup en vía pública (fan art)', en: 'One Piece · Street mockup (fan art)' },
 ];
 
