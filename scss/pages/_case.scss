@@ -402,23 +402,15 @@
 
   &__item {
     flex: 0 0 clamp(150px, 17vw, 230px);
-    transform-origin: center;
-    will-change: transform;
   }
 
-  // En el curvo las tarjetas de los costados crecen un poco: más aire arriba y abajo
-  &[data-style="curvo"] &__track {
-    gap: clamp(18px, 2.2vw, 28px);
-    padding-block: clamp(20px, 3vw, 36px);
-  }
-
-  // Quieto (con "reducir movimiento"): tira simple que encaja tarjeta por tarjeta
-  &[data-style="quieto"] &__track {
+  // Quieto (con "reducir movimiento"): encaja tarjeta por tarjeta
+  &--calm &__track {
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
   }
 
-  &[data-style="quieto"] &__item {
+  &--calm &__item {
     scroll-snap-align: start;
   }
 

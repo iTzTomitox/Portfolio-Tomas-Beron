@@ -12,12 +12,6 @@
 //
 // Si la lista está vacía, la sección no se muestra.
 
-// Estilo del carrusel de verticales:
-//   'curvo': las tarjetas forman un arco en perspectiva (las de los costados giran hacia adentro)
-//   'plano': una tira recta que sale de los dos bordes de la pantalla
-// Para comparar sin tocar esto, agregá ?carrusel=plano o ?carrusel=curvo al final de la dirección.
-const REEL_STYLE = 'curvo';
-
 const VIDEOS = [
   { link: 'https://youtu.be/KflHm5cljf0', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
   { link: 'https://youtu.be/1LlD4c6S-Ek', es: 'AlToque · Video promocional 1', en: 'AlToque · Promo video 1', vertical: true },
@@ -146,16 +140,14 @@ const VIDEOS = [
 
   // Carrusel de verticales: se mueve solo, se puede arrastrar, deslizar o mover
   // con las flechas, y da la vuelta sin fin. Con "reducir movimiento" activado
-  // queda quieto y plano.
+  // queda quieto.
   const reel = (vids) => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const asked = new URLSearchParams(window.location.search).get('carrusel');
-    const style = calm ? 'quieto' : (asked === 'plano' || asked === 'curvo') ? asked : REEL_STYLE;
     const loop = !calm && vids.length > 2;
 
     const root = document.createElement('div');
     root.className = 'reel reveal';
-    root.dataset.style = style;
+    if (calm) root.classList.add('reel--calm');
 
     const track = document.createElement('div');
     track.className = 'reel__track';
@@ -233,7 +225,6 @@ const VIDEOS = [
       let playing = false;
       let drag = null;
       let moved = false;
-      let shown = null;
 
       const hold = (ms) => { holdUntil = performance.now() + ms; };
 
@@ -309,18 +300,6 @@ const VIDEOS = [
         visible = true;
       }
 
-      // Curvo: cada tarjeta gira según qué tan lejos está del centro
-      const bend = () => {
-        if (style !== 'curvo' || shown === pos) return;
-        shown = pos;
-        const half = track.clientWidth / 2;
-        cards.forEach((item) => {
-          const d = Math.max(-1.4, Math.min(1.4, (item.offsetLeft + item.offsetWidth / 2 - pos - half) / half));
-          item.style.transform = 'perspective(1000px) rotateY(' + (-d * 30).toFixed(2) + 'deg) scale(' + (1 + Math.abs(d) * 0.14).toFixed(3) + ')';
-        });
-      };
-      window.addEventListener('resize', () => { shown = null; });
-
       let last = performance.now();
       const tick = (now) => {
         const dt = Math.min(now - last, 50);
@@ -348,7 +327,6 @@ const VIDEOS = [
           }
         }
 
-        bend();
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
