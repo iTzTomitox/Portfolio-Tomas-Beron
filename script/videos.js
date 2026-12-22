@@ -7,7 +7,8 @@
 //   vertical: true si el video es vertical, 9:16 (opcional; los links de /shorts/ ya lo son).
 //   poster:   una imagen propia para la miniatura, con la ruta desde la raíz del sitio (opcional;
 //             si no está, se usa la miniatura de YouTube)
-//             Los verticales van juntos en un carrusel que se mueve solo, debajo del showreel.
+//             Los verticales van juntos en un carrusel que se mueve solo, debajo del showreel,
+//             y los horizontales en otro carrusel igual, debajo de ese.
 //
 // Ejemplo:
 //   { link: 'https://youtu.be/XXXXXXXXXXX', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
@@ -76,12 +77,12 @@ const VIDEOS = [
 
   if (!items.length) return;
 
-  // Tres grupos: el showreel arriba y grande, los verticales en un carrusel
-  // y los horizontales en dos columnas.
+  // Tres grupos: el showreel arriba y grande, y debajo dos carruseles:
+  // uno con los verticales y otro con los horizontales.
   const groups = {
     showreel: { cls: 'videos videos--showreel', items: [] },
     vertical: { reel: true, items: [] },
-    horizontal: { cls: 'videos', items: [] },
+    horizontal: { reel: true, wide: true, items: [] },
   };
   items.forEach((v) => {
     v.isVertical = !v.showreel && (v.vertical || /\/shorts\//.test(v.link));
@@ -115,6 +116,7 @@ const VIDEOS = [
     img.decoding = 'async';
     img.draggable = false;
     if (v.poster) {
+      img.className = 'video__poster';
       img.width = 1600;
       img.height = 900;
       img.src = new URL(v.poster, siteRoot).href;
@@ -162,12 +164,12 @@ const VIDEOS = [
   // Carrusel de verticales: se mueve solo, se puede arrastrar, deslizar o mover
   // con las flechas del teclado, y da la vuelta sin fin. Con "reducir movimiento" activado
   // queda quieto.
-  const reel = (vids) => {
+  const reel = (vids, wide) => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const loop = !calm && vids.length > 2;
 
     const root = document.createElement('div');
-    root.className = 'reel reveal';
+    root.className = 'reel reveal' + (wide ? ' reel--wide' : '');
     if (calm) root.classList.add('reel--calm');
 
     const track = document.createElement('div');
@@ -175,7 +177,7 @@ const VIDEOS = [
     track.tabIndex = 0;
     track.setAttribute('role', 'region');
     track.setAttribute('aria-roledescription', en ? 'carousel' : 'carrusel');
-    track.setAttribute('aria-label', en ? 'Vertical videos' : 'Videos verticales');
+    track.setAttribute('aria-label', wide ? (en ? 'Horizontal videos' : 'Videos horizontales') : (en ? 'Vertical videos' : 'Videos verticales'));
 
     // Para que dé la vuelta sin cortes, la tira se repite tres veces y se ve la del medio.
     // Las copias no se leen ni se alcanzan con Tab, pero sí se pueden tocar.
@@ -328,7 +330,7 @@ const VIDEOS = [
   Object.values(groups).forEach((g) => {
     if (!g.items.length) return;
     if (g.reel) {
-      const r = reel(g.items);
+      const r = reel(g.items, g.wide);
       list.append(r.root);
       starts.push(r.start);
       return;

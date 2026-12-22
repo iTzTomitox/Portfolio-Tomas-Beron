@@ -446,6 +446,40 @@
   }
 }
 
+// Carrusel de horizontales: tarjetas 16:9 del mismo ancho que tenía la grilla de dos columnas
+.reel--wide {
+  .reel__item {
+    flex-basis: clamp(260px, 46vw, 588px);
+  }
+
+  .video__play {
+    width: 72px;
+    height: 72px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      margin-left: 4px;
+    }
+  }
+
+  .reel__title {
+    padding: 48px 18px 16px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .reel--wide .reel__item {
+    flex-basis: 82vw;
+  }
+}
+
+// Miniatura propia (por ejemplo la del showreel): sin oscurecer
+.video .video__poster {
+  opacity: 1;
+}
+
 // Página de gracias después de enviar el formulario
 .thanks {
   min-height: 70vh;
