@@ -15,7 +15,7 @@
 // Si la lista está vacía, la sección no se muestra.
 
 const VIDEOS = [
-  { link: 'https://youtu.be/KflHm5cljf0', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true, poster: 'assets/img/showreel-bienvenido-1600.webp' },
+  { link: 'https://youtu.be/KflHm5cljf0', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true, poster: 'assets/img/showreel-bienvenido-blanco-1600.webp' },
   { link: 'https://youtu.be/1LlD4c6S-Ek', es: 'AlToque · Video promocional 1', en: 'AlToque · Promo video 1', vertical: true },
   { link: 'https://youtu.be/F-LMcU_u5tk', es: 'AlToque · Video promocional 2', en: 'AlToque · Promo video 2', vertical: true },
   { link: 'https://youtu.be/mB_ksjvf6Hk', es: 'AlToque · Video promocional 3', en: 'AlToque · Promo video 3', vertical: true },
