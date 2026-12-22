@@ -11,6 +11,7 @@
 //
 // Si la lista está vacía, la sección no se muestra.
 const VIDEOS = [
+  { link: 'https://youtu.be/KflHm5cljf0', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
   { link: 'https://youtu.be/DTOsL6UOB3Y', es: 'Publicidad en vía pública', en: 'Street billboard ad' },
 ];
 
