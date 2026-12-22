@@ -139,7 +139,7 @@ const VIDEOS = [
   };
 
   // Carrusel de verticales: se mueve solo, se puede arrastrar, deslizar o mover
-  // con las flechas, y da la vuelta sin fin. Con "reducir movimiento" activado
+  // con las flechas del teclado, y da la vuelta sin fin. Con "reducir movimiento" activado
   // queda quieto.
   const reel = (vids) => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,43 +181,19 @@ const VIDEOS = [
       });
     }
 
-    const icon = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    const button = (label, d) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'reel__btn';
-      b.setAttribute('aria-label', label);
-      b.innerHTML = icon(d);
-      return b;
-    };
-    const prev = button(en ? 'Previous video' : 'Video anterior', 'M15 5l-7 7 7 7');
-    const next = button(en ? 'Next video' : 'Video siguiente', 'M9 5l7 7-7 7');
-    const pause = button(en ? 'Pause the carousel' : 'Pausar el carrusel', 'M9 5v14M15 5v14');
-    pause.setAttribute('aria-pressed', 'false');
-
-    const controls = document.createElement('div');
-    controls.className = 'reel__controls';
-    controls.append(prev);
-    if (!calm) controls.append(pause);
-    controls.append(next);
-    root.append(track, controls);
+    root.append(track);
 
     // Arranca cuando la tira ya está en la página y tiene medidas
     const start = () => {
       const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
 
-      if (calm) {
-        prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-        next.addEventListener('click', () => track.scrollBy({ left: step() }));
-        return;
-      }
+      if (calm) return;
 
       const SPEED = 28; // píxeles por segundo
       const setWidth = () => (loop ? track.scrollWidth / copies : 0);
       if (loop) track.scrollLeft = setWidth();
       let pos = track.scrollLeft;
       let target = null;
-      let stopped = false; // botón de pausa
       let hover = false;
       let focus = false;
       let visible = false;
@@ -232,14 +208,6 @@ const VIDEOS = [
         target = (target ?? pos) + dir * step();
         hold(4000);
       };
-      prev.addEventListener('click', () => go(-1));
-      next.addEventListener('click', () => go(1));
-      pause.addEventListener('click', () => {
-        stopped = !stopped;
-        pause.setAttribute('aria-pressed', String(stopped));
-        pause.setAttribute('aria-label', stopped ? (en ? 'Play the carousel' : 'Reanudar el carrusel') : (en ? 'Pause the carousel' : 'Pausar el carrusel'));
-        pause.innerHTML = icon(stopped ? 'M8 5l11 7-11 7z' : 'M9 5v14M15 5v14');
-      });
 
       track.addEventListener('keydown', (e) => {
         if (e.target !== track) return;
@@ -311,7 +279,7 @@ const VIDEOS = [
           pos += (target - pos) * Math.min(1, dt / 110);
           if (Math.abs(target - pos) < 0.5) { pos = target; target = null; }
           track.scrollLeft = pos;
-        } else if (!stopped && !hover && !focus && !drag && !playing && visible && !document.hidden && now > holdUntil) {
+        } else if (!hover && !focus && !drag && !playing && visible && !document.hidden && now > holdUntil) {
           pos += SPEED * dt / 1000;
           track.scrollLeft = pos;
         }
