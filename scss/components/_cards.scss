@@ -373,6 +373,11 @@ a.work-card:hover h3::after {
       filter: var(--logo-filter);
     }
 
+    // Logos con fondo blanco propio
+    &--light {
+      background: #fff;
+    }
+
     &--initials {
       font-family: var(--f-mono);
       font-size: 0.7rem;
