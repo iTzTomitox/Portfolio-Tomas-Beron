@@ -5,12 +5,13 @@
 //   es / en:  el título corto en español y en inglés
 //   showreel: true en el showreel, para que vaya arriba y a todo el ancho (opcional)
 //   vertical: true si el video es vertical, 9:16 (opcional; los links de /shorts/ ya lo son).
-//             Los verticales van juntos en una grilla compacta, debajo del showreel.
+//             Los verticales van juntos en un carrusel que se mueve solo, debajo del showreel.
 //
 // Ejemplo:
 //   { link: 'https://youtu.be/XXXXXXXXXXX', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
 //
 // Si la lista está vacía, la sección no se muestra.
+
 const VIDEOS = [
   { link: 'https://youtu.be/KflHm5cljf0', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
   { link: 'https://youtu.be/1LlD4c6S-Ek', es: 'AlToque · Video promocional 1', en: 'AlToque · Promo video 1', vertical: true },
@@ -58,11 +59,11 @@ const VIDEOS = [
 
   if (!items.length) return;
 
-  // Tres grupos: el showreel arriba y grande, los verticales en una grilla
-  // compacta de varias columnas y los horizontales en dos columnas.
+  // Tres grupos: el showreel arriba y grande, los verticales en un carrusel
+  // y los horizontales en dos columnas.
   const groups = {
     showreel: { cls: 'videos videos--showreel', items: [] },
-    vertical: { cls: 'videos videos--vertical', items: [] },
+    vertical: { reel: true, items: [] },
     horizontal: { cls: 'videos', items: [] },
   };
   items.forEach((v) => {
@@ -80,12 +81,11 @@ const VIDEOS = [
     next();
   };
 
-  const card = (v) => {
-    const title = (en ? v.en : v.es) || v.es || v.en || 'Video';
+  const titleOf = (v) => (en ? v.en : v.es) || v.es || v.en || 'Video';
 
-    const fig = document.createElement('figure');
-    fig.className = 'video-item reveal' + (v.showreel ? ' video-item--showreel' : '') + (v.isVertical ? ' video-item--vertical' : '');
-
+  // Botón con la miniatura; al hacer clic, script/main.js lo cambia por el reproductor
+  const player = (v) => {
+    const title = titleOf(v);
     const btn = document.createElement('button');
     btn.className = 'video' + (v.isVertical ? ' video--vertical' : '');
     btn.type = 'button';
@@ -96,6 +96,7 @@ const VIDEOS = [
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.draggable = false;
     if (v.isVertical) {
       // oardefault es la miniatura en su formato original (1080 × 1920 en los Shorts)
       img.width = 1080;
@@ -111,6 +112,16 @@ const VIDEOS = [
     play.className = 'video__play';
     play.innerHTML = playIcon;
     btn.append(img, play);
+    return btn;
+  };
+
+  const card = (v) => {
+    const title = titleOf(v);
+
+    const fig = document.createElement('figure');
+    fig.className = 'video-item reveal' + (v.showreel ? ' video-item--showreel' : '') + (v.isVertical ? ' video-item--vertical' : '');
+
+    const btn = player(v);
 
     const cap = document.createElement('figcaption');
     const strong = document.createElement('strong');
@@ -127,8 +138,212 @@ const VIDEOS = [
     return fig;
   };
 
+  // Carrusel de verticales: se mueve solo, se puede arrastrar, deslizar o mover
+  // con las flechas, y da la vuelta sin fin. Con "reducir movimiento" activado
+  // queda quieto.
+  const reel = (vids) => {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loop = !calm && vids.length > 2;
+
+    const root = document.createElement('div');
+    root.className = 'reel reveal';
+    if (calm) root.classList.add('reel--calm');
+
+    const track = document.createElement('div');
+    track.className = 'reel__track';
+    track.tabIndex = 0;
+    track.setAttribute('role', 'region');
+    track.setAttribute('aria-roledescription', en ? 'carousel' : 'carrusel');
+    track.setAttribute('aria-label', en ? 'Vertical videos' : 'Videos verticales');
+
+    // Para que dé la vuelta sin cortes, la tira se repite tres veces y se ve la del medio.
+    // Las copias no se leen ni se alcanzan con Tab, pero sí se pueden tocar.
+    const copies = loop ? 3 : 1;
+    const cards = [];
+    for (let c = 0; c < copies; c++) {
+      vids.forEach((v) => {
+        const item = document.createElement('div');
+        item.className = 'reel__item';
+        const btn = player(v);
+        // El título ya está en la etiqueta del botón, así que esta copia solo se ve
+        const name = document.createElement('span');
+        name.className = 'reel__title';
+        name.setAttribute('aria-hidden', 'true');
+        name.textContent = titleOf(v);
+        btn.append(name);
+        item.append(btn);
+        if (loop && c !== 1) {
+          item.setAttribute('aria-hidden', 'true');
+          btn.tabIndex = -1;
+        }
+        track.append(item);
+        cards.push(item);
+      });
+    }
+
+    const icon = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const button = (label, d) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'reel__btn';
+      b.setAttribute('aria-label', label);
+      b.innerHTML = icon(d);
+      return b;
+    };
+    const prev = button(en ? 'Previous video' : 'Video anterior', 'M15 5l-7 7 7 7');
+    const next = button(en ? 'Next video' : 'Video siguiente', 'M9 5l7 7-7 7');
+    const pause = button(en ? 'Pause the carousel' : 'Pausar el carrusel', 'M9 5v14M15 5v14');
+    pause.setAttribute('aria-pressed', 'false');
+
+    const controls = document.createElement('div');
+    controls.className = 'reel__controls';
+    controls.append(prev);
+    if (!calm) controls.append(pause);
+    controls.append(next);
+    root.append(track, controls);
+
+    // Arranca cuando la tira ya está en la página y tiene medidas
+    const start = () => {
+      const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+
+      if (calm) {
+        prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+        next.addEventListener('click', () => track.scrollBy({ left: step() }));
+        return;
+      }
+
+      const SPEED = 28; // píxeles por segundo
+      const setWidth = () => (loop ? track.scrollWidth / copies : 0);
+      if (loop) track.scrollLeft = setWidth();
+      let pos = track.scrollLeft;
+      let target = null;
+      let stopped = false; // botón de pausa
+      let hover = false;
+      let focus = false;
+      let visible = false;
+      let holdUntil = 0;
+      let playing = false;
+      let drag = null;
+      let moved = false;
+
+      const hold = (ms) => { holdUntil = performance.now() + ms; };
+
+      const go = (dir) => {
+        target = (target ?? pos) + dir * step();
+        hold(4000);
+      };
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      pause.addEventListener('click', () => {
+        stopped = !stopped;
+        pause.setAttribute('aria-pressed', String(stopped));
+        pause.setAttribute('aria-label', stopped ? (en ? 'Play the carousel' : 'Reanudar el carrusel') : (en ? 'Pause the carousel' : 'Pausar el carrusel'));
+        pause.innerHTML = icon(stopped ? 'M8 5l11 7-11 7z' : 'M9 5v14M15 5v14');
+      });
+
+      track.addEventListener('keydown', (e) => {
+        if (e.target !== track) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          go(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+
+      track.addEventListener('mouseenter', () => { hover = true; });
+      track.addEventListener('mouseleave', () => { hover = false; });
+      // Solo frena con el foco del teclado; un clic con el mouse no lo deja quieto
+      root.addEventListener('focusin', (e) => { focus = e.target.matches(':focus-visible'); });
+      root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) focus = false; });
+      track.addEventListener('wheel', () => { target = null; hold(2500); }, { passive: true });
+      track.addEventListener('touchstart', () => { target = null; hold(60000); }, { passive: true });
+      track.addEventListener('touchend', () => hold(2500), { passive: true });
+
+      // Arrastrar con el mouse (en pantallas táctiles el deslizamiento ya es nativo)
+      track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { x: e.clientX, from: pos };
+        moved = false;
+        target = null;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 5) moved = true;
+        if (moved) {
+          pos = drag.from - dx;
+          track.scrollLeft = pos;
+          root.classList.add('is-dragging');
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        if (!drag) return;
+        drag = null;
+        root.classList.remove('is-dragging');
+        hold(2500);
+      });
+      // Si fue un arrastre, el clic no abre el video
+      track.addEventListener('click', (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      }, true);
+      // Mientras suena un video el carrusel se queda quieto
+      track.addEventListener('click', (e) => {
+        if (e.target.closest('.video')) playing = true;
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(track);
+      } else {
+        visible = true;
+      }
+
+      let last = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(now - last, 50);
+        last = now;
+        // Si se movió con el dedo, la rueda o el teclado, sigue desde ahí
+        if (!drag && Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;
+
+        if (target !== null) {
+          pos += (target - pos) * Math.min(1, dt / 110);
+          if (Math.abs(target - pos) < 0.5) { pos = target; target = null; }
+          track.scrollLeft = pos;
+        } else if (!stopped && !hover && !focus && !drag && !playing && visible && !document.hidden && now > holdUntil) {
+          pos += SPEED * dt / 1000;
+          track.scrollLeft = pos;
+        }
+
+        // Da la vuelta: salta una tira entera sin que se note
+        if (loop && !drag && !playing) {
+          const w = setWidth();
+          const shift = pos > w * 1.5 ? -w : pos < w * 0.5 ? w : 0;
+          if (shift) {
+            pos += shift;
+            if (target !== null) target += shift;
+            track.scrollLeft = pos;
+          }
+        }
+
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    return { root, start };
+  };
+
+  const starts = [];
   Object.values(groups).forEach((g) => {
     if (!g.items.length) return;
+    if (g.reel) {
+      const r = reel(g.items);
+      list.append(r.root);
+      starts.push(r.start);
+      return;
+    }
     const wrap = document.createElement('div');
     wrap.className = g.cls;
     g.items.forEach((v) => wrap.append(card(v)));
@@ -137,4 +352,5 @@ const VIDEOS = [
 
   const section = list.closest('section');
   if (section) section.hidden = false;
+  starts.forEach((start) => start());
 })();
