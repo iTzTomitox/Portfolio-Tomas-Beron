@@ -39,6 +39,7 @@ pages/                  Trabajos, áreas (UX/UI, audiovisual, web, gráfico) y c
 scss/                   Estilos fuente (tokens, base, componentes y páginas)
 css/styles.css          CSS compilado (es el que carga el sitio)
 script/main.js          Tema claro/oscuro, menú móvil, animaciones y video diferido
+script/videos.js        Lista de videos de la sección "Edición y motion"
 script/formulario.js    Envío del formulario de contacto con EmailJS
 assets/img/             Imágenes optimizadas en WebP (varios tamaños)
 assets/icons/sprite.svg Íconos de herramientas y redes
@@ -58,6 +59,16 @@ npm run css         # versión final minificada
 ### Agregar una imagen
 
 Exportala en WebP (ancho de 800 px y 1600 px, por ejemplo `mi-proyecto-800.webp` y `mi-proyecto-1600.webp`) en `assets/img/` y usala con `srcset`, `width`, `height`, `alt` y `loading="lazy"`, como el resto de las imágenes.
+
+### Agregar un video
+
+Los videos de la sección "Edición y motion" (página audiovisual, en español y en inglés) salen de la lista `VIDEOS` al principio de `script/videos.js`. Para sumar uno, agregá una línea con el link de YouTube y el título en los dos idiomas:
+
+```js
+{ link: 'https://youtu.be/XXXXXXXXXXX', es: 'Showreel 2026', en: 'Showreel 2026', showreel: true },
+```
+
+`showreel: true` lo pone arriba y a todo el ancho, y `vertical: true` lo muestra en 9:16 (los links de `/shorts/` ya se toman como verticales). El reproductor de YouTube se carga recién cuando se hace clic. Si la lista está vacía, la sección no aparece.
 
 ### Al publicar una página nueva
 

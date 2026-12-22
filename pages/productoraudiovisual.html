@@ -102,6 +102,11 @@
                 <p>Como freelance, con Tomix Visuals, hago edición de video y postproducción para clientes desde 2018.</p>
             </div>
         </section>
+        <section class="container section" id="videos" aria-labelledby="videos-title" hidden>
+            <div class="section-head reveal"><h2 id="videos-title">Edición y motion</h2><p>Mi showreel y videos que edité y animé, para ver acá mismo.</p></div>
+            <!-- Los videos se cargan desde script/videos.js: para sumar uno, agregalo a la lista de ese archivo. -->
+            <div class="videos" data-video-list></div>
+        </section>
         <section class="container split" id="la-casa-del-te">
             <header class="reveal"><h2>La Casa del Té</h2></header>
             <div class="prose reveal">
@@ -158,6 +163,13 @@
                         <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
                     </button>
                     <figcaption><strong>Costuras del Pasado</strong><a class="text-link" href="https://youtu.be/lqWOSiyk62g" target="_blank" rel="noopener">Ver en YouTube ↗</a></figcaption>
+                </figure>
+                <figure class="video-item reveal">
+                    <button class="video" type="button" data-youtube="qQbhC9TtcG4" aria-label="Reproducir el cortometraje La Casa del Té en YouTube">
+                        <img src="https://i.ytimg.com/vi/qQbhC9TtcG4/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+                        <span class="video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+                    </button>
+                    <figcaption><strong>La Casa del Té</strong><a class="text-link" href="https://youtu.be/qQbhC9TtcG4" target="_blank" rel="noopener">Ver en YouTube ↗</a></figcaption>
                 </figure>
 
             </div>
@@ -266,6 +278,7 @@
         </div>
     </footer>
 
+    <script src="../script/videos.js" defer></script>
     <script src="../script/main.js" defer></script>
 </body>
 
