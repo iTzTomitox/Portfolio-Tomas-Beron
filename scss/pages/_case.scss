@@ -354,22 +354,63 @@
   }
 }
 
-// El showreel ocupa todo el ancho de la grilla
-.video-item--showreel {
-  grid-column: 1 / -1;
+// Grupos de la sección "Edición y motion": showreel, verticales y horizontales
+.video-groups {
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
 }
 
-// Videos verticales (9:16): más angostos y centrados
+.videos--showreel {
+  grid-template-columns: 1fr;
+}
+
+// Verticales (9:16): grilla compacta de varias columnas
+.videos--vertical {
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .video--vertical {
   aspect-ratio: 9 / 16;
-  max-width: 340px;
-  margin-inline: auto;
 }
 
-.video-item--vertical figcaption {
-  width: 100%;
-  max-width: 340px;
-  margin-inline: auto;
+.video-item--vertical {
+  gap: 8px;
+
+  figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 0 2px;
+  }
+
+  strong {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  a {
+    font-size: 0.8rem;
+  }
+
+  .video__play {
+    width: 52px;
+    height: 52px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 3px;
+    }
+  }
 }
 
 // Página de gracias después de enviar el formulario
