@@ -16,6 +16,11 @@ const VIDEOS = [
   { link: 'https://youtu.be/1LlD4c6S-Ek', es: 'AlToque · Video promocional 1', en: 'AlToque · Promo video 1', vertical: true },
   { link: 'https://youtu.be/F-LMcU_u5tk', es: 'AlToque · Video promocional 2', en: 'AlToque · Promo video 2', vertical: true },
   { link: 'https://youtu.be/mB_ksjvf6Hk', es: 'AlToque · Video promocional 3', en: 'AlToque · Promo video 3', vertical: true },
+  { link: 'https://youtu.be/TKmcs-5OkSA', es: 'AlToque · Video promocional 4', en: 'AlToque · Promo video 4', vertical: true },
+  { link: 'https://youtu.be/Iiuu3WahykI', es: 'AlToque · Trend para redes', en: 'AlToque · Social media trend', vertical: true },
+  { link: 'https://youtu.be/XXym7fvvG7g', es: 'Shell Mirvar · Reel 1', en: 'Shell Mirvar · Reel 1', vertical: true },
+  { link: 'https://youtu.be/hQOOQGpVY6Q', es: 'Shell Mirvar · Reel 2', en: 'Shell Mirvar · Reel 2', vertical: true },
+  { link: 'https://youtu.be/AIp8BzKrBHI', es: 'Shell Mirvar · Reel 3', en: 'Shell Mirvar · Reel 3', vertical: true },
   { link: 'https://youtu.be/elIlZPSYHtw', es: 'One Piece · Póster animado (fan art)', en: 'One Piece · Animated poster (fan art)', vertical: true },
   { link: 'https://youtu.be/DTOsL6UOB3Y', es: 'One Piece · Mockup en vía pública (fan art)', en: 'One Piece · Street mockup (fan art)' },
 ];
