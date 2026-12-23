@@ -236,6 +236,15 @@
     color: #0089d0;
   }
 
+  // Kama es blanco; en el tema claro queda oscuro para que se vea sobre el fondo blanco
+  &--kama:hover {
+    color: #fff;
+
+    [data-theme="light"] & {
+      color: var(--text);
+    }
+  }
+
   &--shell:hover {
     .brand__mark {
       color: #fbce07;
