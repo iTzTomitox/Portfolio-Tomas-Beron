@@ -568,28 +568,32 @@
   box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.25);
 }
 
-// Carrusel de "Posteos de Instagram" (Diseño gráfico): mismas reglas que .reel, con tarjetas 3:4
+// Carrusel de "Posteos de Instagram" (Diseño gráfico): mismas reglas que .reel.
+// Todas las tarjetas tienen la misma altura y el ancho sale de cada imagen, así se ven enteras.
 .reel--posts .reel__item {
-  flex-basis: clamp(200px, 22vw, 300px);
+  flex: 0 0 auto;
+  height: clamp(267px, 29vw, 400px);
 }
 
 .post {
   position: relative;
   display: block;
+  height: 100%;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface-2);
 
   img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    height: 100%;
+    width: auto;
+    max-width: none;
     pointer-events: none;
   }
 }
 
 @media (max-width: 700px) {
   .reel--posts .reel__item {
-    flex-basis: 60vw;
+    flex-basis: auto;
+    height: 80vw;
   }
 }

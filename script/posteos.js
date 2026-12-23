@@ -4,7 +4,9 @@
 //   img:   la ruta de la imagen desde la raíz del sitio (por ejemplo 'assets/img/posteos/cliente-1.jpg')
 //   es/en: una descripción corta en español y en inglés (se usa como texto alternativo)
 //   link:  el link al posteo en Instagram (opcional; si está, la tarjeta lo abre en una pestaña nueva)
-//   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1440)
+//   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1440).
+//                 Todas las tarjetas tienen la misma altura y el ancho sale de estas medidas, así que
+//                 los posteos cuadrados y los verticales se ven enteros, sin recortes.
 //
 // Ejemplo:
 //   { img: 'assets/img/posteos/cliente-1.jpg', es: 'Cliente · Lanzamiento', en: 'Client · Launch', link: 'https://www.instagram.com/p/XXXXXXXXX/' },
@@ -22,6 +24,18 @@ const POSTEOS = [
   { img: 'assets/img/posteos/altoque-08.png', es: 'Al Toque! · Oportunidades en el momento', en: 'Al Toque! · Opportunities right now', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-09.png', es: 'Al Toque! · Servicio SOS', en: 'Al Toque! · SOS service', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-10.png', es: 'Al Toque! · Todo lo que buscás', en: 'Al Toque! · Everything you are looking for', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-01.png', es: 'Shell Mirvar · No te quedes a mitad', en: 'Shell Mirvar · Don’t stop halfway', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-02.png', es: 'Shell Mirvar · Gasolina de primera', en: 'Shell Mirvar · Premium fuel', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-03.png', es: 'Shell Mirvar · Tu parada es Mirvar', en: 'Shell Mirvar · Your stop is Mirvar', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-04.png', es: 'Shell Mirvar · Elegí calidad', en: 'Shell Mirvar · Choose quality', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-05.png', es: 'Shell Mirvar · Acompañamos tu viaje', en: 'Shell Mirvar · We go with you', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-06.png', es: 'Shell Mirvar · La diferencia está en la calidad', en: 'Shell Mirvar · Quality makes the difference', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-07.png', es: 'Shell Mirvar · Sentí la diferencia', en: 'Shell Mirvar · Feel the difference', ancho: 1080, alto: 1078 },
+  { img: 'assets/img/posteos/shell-mirvar-08.png', es: 'Shell Mirvar · Confianza para avanzar', en: 'Shell Mirvar · Confidence to move forward', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-09.png', es: 'Shell Mirvar · Tanque lleno', en: 'Shell Mirvar · Full tank', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-10.png', es: 'Shell Mirvar · La potencia de tu motor', en: 'Shell Mirvar · Your engine’s power', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-11.png', es: 'Shell Mirvar · Todo lo que ganás con Shell Mirvar', en: 'Shell Mirvar · Everything you get with Shell Mirvar', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-12.png', es: 'Shell Mirvar · Productos premium', en: 'Shell Mirvar · Premium products', ancho: 1080, alto: 1080 },
 ];
 
 (function () {
