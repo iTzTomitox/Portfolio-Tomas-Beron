@@ -10,6 +10,7 @@
 
 const PUBLICIDAD = [
   { img: 'assets/img/publicidad/retoma-billboard.png', es: 'Retomá · Cartel en vía pública', en: 'Retomá · Billboard', ancho: 1920, alto: 1080 },
+  { img: 'assets/img/publicidad/retoma-revista.png', es: 'Retomá · Aviso en revista', en: 'Retomá · Magazine ad', ancho: 1920, alto: 1080 },
 ];
 
 (function () {
