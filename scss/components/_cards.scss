@@ -603,12 +603,13 @@ a.work-card:hover h3::after {
     transition: opacity .7s var(--ease);
 
     &.is-on {
-      opacity: .16;
+      opacity: .14;
     }
   }
 
   &__row {
-    height: 44%;
+    flex: none;
+    height: clamp(120px, 15vw, 210px);
     overflow: hidden;
   }
 
@@ -617,7 +618,7 @@ a.work-card:hover h3::after {
     gap: 16px;
     height: 100%;
     width: max-content;
-    animation: areas-scroll 60s linear infinite;
+    animation: areas-scroll 50s linear infinite;
     animation-play-state: paused;
 
     img {

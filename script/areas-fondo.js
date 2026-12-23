@@ -30,7 +30,7 @@ const FONDO_AREAS = [
   bg.setAttribute('aria-hidden', 'true');
   section.prepend(bg);
 
-  // Un juego por área, con dos filas que van en sentidos opuestos. Las imágenes se cargan la primera vez que se usa.
+  // Un juego por área, con tres filas que van en sentidos alternados. Las imágenes se cargan la primera vez que se usa.
   const sets = rows.map((row, i) => {
     const set = document.createElement('div');
     set.className = 'areas-bg__set';
@@ -40,11 +40,13 @@ const FONDO_AREAS = [
       if (built) return;
       built = true;
       const imgs = FONDO_AREAS[i] || [];
-      const half = Math.ceil(imgs.length / 2);
-      [imgs.slice(0, half), imgs.slice(half)].forEach((group, r) => {
+      // Tres filas: se reparten las imágenes en orden, una a cada fila
+      const groups = [[], [], []];
+      imgs.forEach((f, k) => groups[k % 3].push(f));
+      groups.forEach((group, r) => {
         if (!group.length) return;
         const rowEl = document.createElement('div');
-        rowEl.className = 'areas-bg__row' + (r ? ' areas-bg__row--rev' : '');
+        rowEl.className = 'areas-bg__row' + (r % 2 ? ' areas-bg__row--rev' : '');
         const track = document.createElement('div');
         track.className = 'areas-bg__track';
         // Dos copias seguidas para que el movimiento dé la vuelta sin saltos
