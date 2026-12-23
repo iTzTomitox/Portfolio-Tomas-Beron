@@ -36,10 +36,18 @@ const POSTEOS = [
   { img: 'assets/img/posteos/shell-mirvar-08.png', es: 'Shell Mirvar · Confianza para avanzar', en: 'Shell Mirvar · Confidence to move forward', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-09.png', es: 'Shell Mirvar · Tanque lleno', en: 'Shell Mirvar · Full tank', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-10.png', es: 'Shell Mirvar · La potencia de tu motor', en: 'Shell Mirvar · Your engine’s power', ancho: 1080, alto: 1080 },
-  { img: 'assets/img/posteos/shell-mirvar-11.png', es: 'Shell Mirvar · Todo lo que ganás con Shell Mirvar', en: 'Shell Mirvar · Everything you get with Shell Mirvar', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-11.png', es: 'Shell Mirvar · Todo lo que ganás (marzo)', en: 'Shell Mirvar · Everything you get (March)', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-12.png', es: 'Shell Mirvar · Productos premium', en: 'Shell Mirvar · Premium products', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-comidas-1.png', es: 'Shell Mirvar · Disfrutá cada momento (carrusel)', en: 'Shell Mirvar · Enjoy every moment (carousel)', ancho: 1080, alto: 1440,
     laminas: ['assets/img/posteos/shell-mirvar-comidas-2.png', 'assets/img/posteos/shell-mirvar-comidas-3.png', 'assets/img/posteos/shell-mirvar-comidas-4.png', 'assets/img/posteos/shell-mirvar-comidas-5.png'] },
+  { img: 'assets/img/posteos/shell-mirvar-13.png', es: 'Shell Mirvar · Lo dicen nuestros clientes', en: 'Shell Mirvar · Our customers say it', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-14.png', es: 'Shell Mirvar · Potencia que se siente', en: 'Shell Mirvar · Power you can feel', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-15.png', es: 'Shell Mirvar · Tu próxima parada está acá', en: 'Shell Mirvar · Your next stop is here', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-16.png', es: 'Shell Mirvar · La calidad se transforma en rendimiento', en: 'Shell Mirvar · Quality turns into performance', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-17.png', es: 'Shell Mirvar · Energía que impulsa tu camino', en: 'Shell Mirvar · Energy that drives your way', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-18.png', es: 'Shell Mirvar · Más que una estación', en: 'Shell Mirvar · More than a station', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-19.png', es: 'Shell Mirvar · Potenciá tu moto', en: 'Shell Mirvar · Power up your motorbike', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/shell-mirvar-20.png', es: 'Shell Mirvar · Todo lo que ganás (abril)', en: 'Shell Mirvar · Everything you get (April)', ancho: 1080, alto: 1440 },
 ];
 
 (function () {
