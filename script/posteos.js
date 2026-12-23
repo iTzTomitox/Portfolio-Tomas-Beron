@@ -1,0 +1,193 @@
+// Posteos de la sección "Posteos de Instagram" de la página de Diseño gráfico (ES y EN).
+//
+// Para sumar un posteo, copiá la imagen a assets/img/posteos/ y agregá una línea a la lista con:
+//   img:   la ruta de la imagen desde la raíz del sitio (por ejemplo 'assets/img/posteos/cliente-1.jpg')
+//   es/en: una descripción corta en español y en inglés (se usa como texto alternativo)
+//   link:  el link al posteo en Instagram (opcional; si está, la tarjeta lo abre en una pestaña nueva)
+//   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1440)
+//
+// Ejemplo:
+//   { img: 'assets/img/posteos/cliente-1.jpg', es: 'Cliente · Lanzamiento', en: 'Client · Launch', link: 'https://www.instagram.com/p/XXXXXXXXX/' },
+//
+// Si la lista está vacía, la sección no se muestra.
+
+const POSTEOS = [
+  { img: 'assets/img/posteos/altoque-01.png', es: 'Al Toque! · Generá ingresos extra', en: 'Al Toque! · Earn extra income', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-02.png', es: 'Al Toque! · 3 pasos para tu próximo cliente', en: 'Al Toque! · 3 steps to your next client', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-03.png', es: 'Al Toque! · Trabajá cerca de casa', en: 'Al Toque! · Work close to home', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-04.png', es: 'Al Toque! · Una nueva forma de trabajar', en: 'Al Toque! · A new way to work', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-05.png', es: 'Al Toque! · Sumate a la comunidad', en: 'Al Toque! · Join the community', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-06.png', es: 'Al Toque! · Conectamos soluciones', en: 'Al Toque! · We connect solutions', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-07.png', es: 'Al Toque! · Personas que resuelven', en: 'Al Toque! · People who get things done', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-08.png', es: 'Al Toque! · Oportunidades en el momento', en: 'Al Toque! · Opportunities right now', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-09.png', es: 'Al Toque! · Servicio SOS', en: 'Al Toque! · SOS service', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-10.png', es: 'Al Toque! · Todo lo que buscás', en: 'Al Toque! · Everything you are looking for', ancho: 1080, alto: 1440 },
+];
+
+(function () {
+  const siteRoot = new URL('../', (document.currentScript && document.currentScript.src) || window.location.href);
+  const list = document.querySelector('[data-post-list]');
+  if (!list) return;
+
+  const en = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const posts = POSTEOS.filter((p) => p && p.img);
+  if (!posts.length) return;
+
+  const titleOf = (p) => (en ? p.en : p.es) || p.es || p.en || '';
+
+  const tile = (p) => {
+    const title = titleOf(p);
+    let el;
+    if (p.link) {
+      el = document.createElement('a');
+      el.href = p.link;
+      el.target = '_blank';
+      el.rel = 'noopener';
+      el.setAttribute('aria-label', title + (en ? ' (opens Instagram)' : ' (abre Instagram)'));
+    } else {
+      el = document.createElement('div');
+    }
+    el.className = 'post';
+    const img = document.createElement('img');
+    img.src = new URL(p.img, siteRoot).href;
+    img.alt = title;
+    img.width = p.ancho || 1080;
+    img.height = p.alto || 1440;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+    el.append(img);
+    // Sin título encima: los posteos ya traen su texto y se taparía
+    return el;
+  };
+
+  // Carrusel como el de Audiovisual: se mueve solo, se puede arrastrar, deslizar o mover
+  // con las flechas del teclado, y da la vuelta sin fin. Con "reducir movimiento" queda quieto.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loop = !calm && posts.length > 2;
+
+  const root = document.createElement('div');
+  root.className = 'reel reel--posts reveal';
+  if (calm) root.classList.add('reel--calm');
+
+  const track = document.createElement('div');
+  track.className = 'reel__track';
+  track.tabIndex = 0;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-roledescription', en ? 'carousel' : 'carrusel');
+  track.setAttribute('aria-label', en ? 'Instagram posts' : 'Posteos de Instagram');
+
+  const copies = loop ? 3 : 1;
+  const cards = [];
+  for (let c = 0; c < copies; c++) {
+    posts.forEach((p) => {
+      const item = document.createElement('div');
+      item.className = 'reel__item';
+      const t = tile(p);
+      item.append(t);
+      if (loop && c !== 1) {
+        item.setAttribute('aria-hidden', 'true');
+        if (t.tagName === 'A') t.tabIndex = -1;
+      }
+      track.append(item);
+      cards.push(item);
+    });
+  }
+  root.append(track);
+  list.append(root);
+
+  const section = list.closest('section');
+  if (section) section.hidden = false;
+
+  if (calm) return;
+
+  const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+  const SPEED = 28; // píxeles por segundo
+  const setWidth = () => (loop ? track.scrollWidth / copies : 0);
+  if (loop) track.scrollLeft = setWidth();
+  let pos = track.scrollLeft;
+  let target = null;
+  let hover = false;
+  let focus = false;
+  let visible = false;
+  let holdUntil = 0;
+  let drag = null;
+  let moved = false;
+
+  const hold = (ms) => { holdUntil = performance.now() + ms; };
+  const go = (dir) => { target = (target ?? pos) + dir * step(); hold(4000); };
+
+  track.addEventListener('keydown', (e) => {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      go(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  track.addEventListener('mouseenter', () => { hover = true; });
+  track.addEventListener('mouseleave', () => { hover = false; });
+  root.addEventListener('focusin', (e) => { focus = e.target.matches(':focus-visible'); });
+  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) focus = false; });
+  track.addEventListener('wheel', () => { target = null; hold(2500); }, { passive: true });
+  track.addEventListener('touchstart', () => { target = null; hold(60000); }, { passive: true });
+  track.addEventListener('touchend', () => hold(2500), { passive: true });
+
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, from: pos };
+    moved = false;
+    target = null;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) moved = true;
+    if (moved) {
+      pos = drag.from - dx;
+      track.scrollLeft = pos;
+      root.classList.add('is-dragging');
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    drag = null;
+    root.classList.remove('is-dragging');
+    hold(2500);
+  });
+  // Si fue un arrastre, el clic no abre el posteo
+  track.addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(track);
+  } else {
+    visible = true;
+  }
+
+  let last = performance.now();
+  const tick = (now) => {
+    const dt = Math.min(now - last, 50);
+    last = now;
+    if (!drag && Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;
+    if (target !== null) {
+      pos += (target - pos) * Math.min(1, dt / 110);
+      if (Math.abs(target - pos) < 0.5) { pos = target; target = null; }
+      track.scrollLeft = pos;
+    } else if (!hover && !focus && !drag && visible && !document.hidden && now > holdUntil) {
+      pos += SPEED * dt / 1000;
+      track.scrollLeft = pos;
+    }
+    if (loop && !drag) {
+      const w = setWidth();
+      const shift = pos > w * 1.5 ? -w : pos < w * 0.5 ? w : 0;
+      if (shift) {
+        pos += shift;
+        if (target !== null) target += shift;
+        track.scrollLeft = pos;
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
