@@ -786,7 +786,7 @@
 }
 
 // Publicidad: mockups grandes que se abren en un visor al tocarlos
-.ads {
+.piezas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
@@ -796,11 +796,11 @@
   }
 }
 
-.ads--single {
+.piezas--single {
   grid-template-columns: 1fr;
 }
 
-.ad {
+.pieza {
   margin: 0;
 
   figcaption {
@@ -810,7 +810,7 @@
   }
 }
 
-.ad__open {
+.pieza__abrir {
   display: block;
   width: 100%;
   padding: 0;
@@ -837,7 +837,7 @@
   }
 }
 
-.ad-viewer {
+.pieza-visor {
   position: fixed;
   inset: 0;
   margin: auto;
@@ -865,14 +865,14 @@
   }
 }
 
-.ad-viewer__caption {
+.pieza-visor__caption {
   margin: 12px 0 0;
   text-align: center;
   font-size: .95rem;
   color: #ddd;
 }
 
-.ad-viewer__close {
+.pieza-visor__close {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -894,12 +894,12 @@
 }
 
 // Publicidad con cantidad impar: la primera pieza va a todo el ancho
-.ads--odd .ad:first-child {
+.piezas--odd .pieza:first-child {
   grid-column: 1 / -1;
 }
 
 // Mockups de marca: grilla de tres columnas por marca
-.ads--three {
+.piezas--three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 
@@ -923,7 +923,7 @@
 }
 
 // Flechas del visor para pasar de pieza
-.ad-viewer__nav {
+.pieza-visor__nav {
   position: absolute;
   top: calc(50% - 30px);
   display: grid;
@@ -951,23 +951,23 @@
   }
 }
 
-.ad-viewer--single .ad-viewer__nav {
+.pieza-visor--single .pieza-visor__nav {
   display: none;
 }
 
 // Carrusel de "Marca y publicidad" (Diseño gráfico): campañas y mockups juntos, mismas reglas que .reel.
-.reel--ads .reel__item {
+.reel--marca .reel__item {
   flex: 0 0 auto;
   width: clamp(280px, 34vw, 500px);
 }
 
-.reel--ads .ad figcaption {
+.reel--marca .pieza figcaption {
   margin-top: 10px;
   font-size: 0.9rem;
 }
 
 @media (max-width: 700px) {
-  .reel--ads .reel__item {
+  .reel--marca .reel__item {
     width: 82vw;
   }
 }

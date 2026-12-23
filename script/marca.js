@@ -1,7 +1,8 @@
+// (El archivo y las clases no usan la palabra "publicidad" ni "ad" porque los bloqueadores de anuncios los ocultan.)
 // Piezas de la sección "Marca y publicidad" de la página de Diseño gráfico (ES y EN): campañas y mockups
 // de marca, todo junto en un solo carrusel debajo de "Contenido para redes".
 //
-// Para sumar una pieza, copiá la imagen a assets/img/publicidad/ (o assets/img/mockups/) y agregá una línea
+// Para sumar una pieza, copiá la imagen a assets/img/campanas/ (o assets/img/mockups/) y agregá una línea
 // a la lista que corresponda con:
 //   img:   la ruta de la imagen desde la raíz del sitio
 //   chica: una versión más liviana para el carrusel (opcional; si no está, se usa img)
@@ -11,10 +12,10 @@
 // En el carrusel van primero las campañas de cada marca y después sus mockups, en el orden de MOCKUPS.
 // Al tocar una pieza se abre en grande y se puede pasar a la siguiente. Si no hay piezas, la sección no se muestra.
 
-const PUBLICIDAD = [
-  { marca: 'Retomá', img: 'assets/img/publicidad/retoma-billboard.png', es: 'Cartel en vía pública', en: 'Billboard', ancho: 1920, alto: 1080 },
-  { marca: 'Retomá', img: 'assets/img/publicidad/retoma-revista.png', es: 'Aviso en revista', en: 'Magazine ad', ancho: 1920, alto: 1080 },
-  { marca: 'Retomá', img: 'assets/img/publicidad/retoma-billboard-2.png', es: 'Cartel de la app', en: 'App billboard', ancho: 1920, alto: 1080 },
+const CAMPANAS = [
+  { marca: 'Retomá', img: 'assets/img/campanas/retoma-billboard.png', es: 'Cartel en vía pública', en: 'Billboard', ancho: 1920, alto: 1080 },
+  { marca: 'Retomá', img: 'assets/img/campanas/retoma-revista.png', es: 'Aviso en revista', en: 'Magazine ad', ancho: 1920, alto: 1080 },
+  { marca: 'Retomá', img: 'assets/img/campanas/retoma-billboard-2.png', es: 'Cartel de la app', en: 'App billboard', ancho: 1920, alto: 1080 },
 ];
 
 const M = 'assets/img/mockups/';
@@ -62,16 +63,16 @@ const MOCKUPS = [
   const ensureViewer = () => {
     if (dialog) return;
     dialog = document.createElement('dialog');
-    dialog.className = 'ad-viewer';
-    dialog.innerHTML = '<button type="button" class="ad-viewer__close" aria-label="' + (en ? 'Close' : 'Cerrar') + '">' + arrowSvg('M3 3l10 10M13 3 3 13') + '</button>' +
-      '<button type="button" class="ad-viewer__nav ad-viewer__nav--prev" aria-label="' + (en ? 'Previous' : 'Anterior') + '">' + arrowSvg('M10 3 5 8l5 5') + '</button>' +
-      '<button type="button" class="ad-viewer__nav ad-viewer__nav--next" aria-label="' + (en ? 'Next' : 'Siguiente') + '">' + arrowSvg('M6 3l5 5-5 5') + '</button>' +
-      '<img alt=""><p class="ad-viewer__caption"></p>';
+    dialog.className = 'pieza-visor';
+    dialog.innerHTML = '<button type="button" class="pieza-visor__close" aria-label="' + (en ? 'Close' : 'Cerrar') + '">' + arrowSvg('M3 3l10 10M13 3 3 13') + '</button>' +
+      '<button type="button" class="pieza-visor__nav pieza-visor__nav--prev" aria-label="' + (en ? 'Previous' : 'Anterior') + '">' + arrowSvg('M10 3 5 8l5 5') + '</button>' +
+      '<button type="button" class="pieza-visor__nav pieza-visor__nav--next" aria-label="' + (en ? 'Next' : 'Siguiente') + '">' + arrowSvg('M6 3l5 5-5 5') + '</button>' +
+      '<img alt=""><p class="pieza-visor__caption"></p>';
     big = dialog.querySelector('img');
-    cap = dialog.querySelector('.ad-viewer__caption');
-    dialog.querySelector('.ad-viewer__close').addEventListener('click', () => dialog.close());
-    dialog.querySelector('.ad-viewer__nav--prev').addEventListener('click', () => show(cur - 1));
-    dialog.querySelector('.ad-viewer__nav--next').addEventListener('click', () => show(cur + 1));
+    cap = dialog.querySelector('.pieza-visor__caption');
+    dialog.querySelector('.pieza-visor__close').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.pieza-visor__nav--prev').addEventListener('click', () => show(cur - 1));
+    dialog.querySelector('.pieza-visor__nav--next').addEventListener('click', () => show(cur + 1));
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') show(cur - 1);
@@ -89,7 +90,7 @@ const MOCKUPS = [
   const open = (items, i) => {
     ensureViewer();
     group = items;
-    dialog.classList.toggle('ad-viewer--single', items.length < 2);
+    dialog.classList.toggle('pieza-visor--single', items.length < 2);
     show(i);
     if (typeof dialog.showModal === 'function') dialog.showModal(); else window.open(url(items[i].img), '_blank', 'noopener');
   };
@@ -97,24 +98,24 @@ const MOCKUPS = [
   // Todas las piezas en una lista: por marca, primero las campañas y después los mockups
   const brands = [];
   MOCKUPS.forEach((g) => { if (g && g.marca && brands.indexOf(g.marca) < 0) brands.push(g.marca); });
-  PUBLICIDAD.forEach((p) => { if (p && p.marca && brands.indexOf(p.marca) < 0) brands.push(p.marca); });
+  CAMPANAS.forEach((p) => { if (p && p.marca && brands.indexOf(p.marca) < 0) brands.push(p.marca); });
   const pieces = [];
   const add = (p, marca) => { if (p && p.img) pieces.push(Object.assign({}, p, { titulo: (marca ? marca + ' · ' : '') + titleOf(p) })); };
   brands.forEach((b) => {
-    PUBLICIDAD.filter((p) => p && p.marca === b).forEach((p) => add(p, b));
+    CAMPANAS.filter((p) => p && p.marca === b).forEach((p) => add(p, b));
     MOCKUPS.filter((g) => g && g.marca === b).forEach((g) => (g.piezas || []).forEach((p) => add(p, b)));
   });
-  PUBLICIDAD.filter((p) => p && !p.marca).forEach((p) => add(p, ''));
+  CAMPANAS.filter((p) => p && !p.marca).forEach((p) => add(p, ''));
 
-  const list = document.querySelector('[data-ad-list]');
+  const list = document.querySelector('[data-marca-list]');
   if (!list || !pieces.length) return;
 
   const tile = (p, i) => {
     const fig = document.createElement('figure');
-    fig.className = 'ad';
+    fig.className = 'pieza';
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'ad__open';
+    btn.className = 'pieza__abrir';
     btn.setAttribute('aria-label', p.titulo + (en ? ' (view larger)' : ' (ver en grande)'));
     const img = document.createElement('img');
     img.src = url(p.chica || p.img);
@@ -138,7 +139,7 @@ const MOCKUPS = [
   const loop = !calm && pieces.length > 2;
 
   const root = document.createElement('div');
-  root.className = 'reel reel--ads reveal';
+  root.className = 'reel reel--marca reveal';
   if (calm) root.classList.add('reel--calm');
   const track = document.createElement('div');
   track.className = 'reel__track';
