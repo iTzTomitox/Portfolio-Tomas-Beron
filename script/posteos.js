@@ -7,13 +7,21 @@
 //   laminas: para un posteo carrusel, las rutas de las láminas que siguen a la portada (opcional).
 //          La tarjeta muestra la portada y unas flechas para pasar las láminas, como en Instagram.
 //   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1440).
-//                 Todas las tarjetas tienen la misma altura y el ancho sale de estas medidas, así que
-//                 los posteos cuadrados y los verticales se ven enteros, sin recortes.
+//                 Todos los marcos tienen el mismo tamaño (3:4) y el posteo se ve entero adentro.
 //
 // Ejemplo:
 //   { img: 'assets/img/posteos/cliente-1.jpg', es: 'Cliente · Lanzamiento', en: 'Client · Launch', link: 'https://www.instagram.com/p/XXXXXXXXX/' },
 //
 // Si la lista está vacía, la sección no se muestra.
+
+// Cuentas: cada posteo va dentro de un marco de posteo de Instagram con la foto y el nombre de su cuenta.
+// La cuenta sale del comienzo del nombre de la imagen (retoma-..., altoque-..., shell-mirvar-...),
+// o del campo cuenta: 'clave' en la línea del posteo.
+const CUENTAS = {
+  retoma: { nombre: 'Retoma.App', foto: 'assets/img/posteos/avatar-retoma.png' },
+  altoque: { nombre: 'al_toqueapp', foto: 'assets/img/posteos/avatar-altoque.png' },
+  'shell-mirvar': { nombre: 'mirvarshell', foto: 'assets/img/posteos/avatar-shell-mirvar.png' },
+};
 
 const POSTEOS = [
   { img: 'assets/img/posteos/retoma-carrusel-1.png', es: 'Retomá · Te guardé el lugar (carrusel)', en: 'Retomá · I saved your spot (carousel)', ancho: 1440, alto: 1440,
@@ -62,6 +70,59 @@ const POSTEOS = [
   if (!posts.length) return;
 
   const titleOf = (p) => (en ? p.en : p.es) || p.es || p.en || '';
+
+  const cuentaDe = (p) => {
+    if (p.cuenta && CUENTAS[p.cuenta]) return CUENTAS[p.cuenta];
+    const file = p.img.split('/').pop();
+    const key = Object.keys(CUENTAS).find((k) => file.startsWith(k + '-'));
+    return key ? CUENTAS[key] : null;
+  };
+
+  const ICON = {
+    verificado: '<svg class="ig__badge" viewBox="0 0 40 40" aria-hidden="true"><path fill="#0095f6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="m17.168 26.876-6.27-6.271 2.122-2.121 4.148 4.148 9.104-9.104 2.122 2.12z"/></svg>',
+    mas: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+    corazon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg>',
+    comentario: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.3 9.3 0 1 0 17 20.4l4.3 1.1Z"/></svg>',
+    enviar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3 9.2 10.1M22 3l-7.6 18-5.2-10.9L2 6.9Z"/></svg>',
+    guardar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 21.5 12 14.3l-7.5 7.2V2.5h15Z"/></svg>',
+  };
+
+  // Marco de posteo de Instagram: foto y nombre de la cuenta arriba, el posteo en el medio
+  // (siempre del mismo tamaño) y los íconos de me gusta, comentar, enviar y guardar abajo.
+  const frame = (p, post) => {
+    const fig = document.createElement('article');
+    fig.className = 'ig';
+    const c = cuentaDe(p);
+    const head = document.createElement('header');
+    head.className = 'ig__head';
+    if (c) {
+      const av = document.createElement('span');
+      av.className = 'ig__avatar';
+      const im = document.createElement('img');
+      im.src = new URL(c.foto, siteRoot).href;
+      im.alt = '';
+      im.width = 160;
+      im.height = 160;
+      im.loading = 'lazy';
+      im.draggable = false;
+      av.append(im);
+      const name = document.createElement('span');
+      name.className = 'ig__name';
+      name.textContent = c.nombre;
+      name.insertAdjacentHTML('beforeend', ICON.verificado);
+      head.append(av, name);
+    }
+    head.insertAdjacentHTML('beforeend', '<span class="ig__more">' + ICON.mas + '</span>');
+    const media = document.createElement('div');
+    media.className = 'ig__media';
+    media.append(post);
+    const foot = document.createElement('footer');
+    foot.className = 'ig__foot';
+    foot.setAttribute('aria-hidden', 'true');
+    foot.innerHTML = '<span>' + ICON.corazon + ICON.comentario + ICON.enviar + '</span>' + ICON.guardar;
+    fig.append(head, media, foot);
+    return fig;
+  };
 
   const tile = (p) => {
     const title = titleOf(p);
@@ -128,7 +189,7 @@ const POSTEOS = [
       show(0);
     }
     // Sin título encima: los posteos ya traen su texto y se taparía
-    return el;
+    return frame(p, el);
   };
 
   // Carrusel como el de Audiovisual: se mueve solo, se puede arrastrar, deslizar o mover
@@ -157,7 +218,7 @@ const POSTEOS = [
       item.append(t);
       if (loop && c !== 1) {
         item.setAttribute('aria-hidden', 'true');
-        if (t.tagName === 'A') t.tabIndex = -1;
+        t.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
         t.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; });
       }
       track.append(item);
