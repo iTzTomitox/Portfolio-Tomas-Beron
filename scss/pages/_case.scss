@@ -838,12 +838,18 @@
 }
 
 .ad-viewer {
-  max-width: min(96vw, 1600px);
-  width: 100%;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: 96vw;
+  max-height: 96vh;
   padding: 0;
   border: 0;
   background: transparent;
   color: #fff;
+  overflow: visible;
 
   &::backdrop {
     background: rgba(0, 0, 0, .88);
@@ -851,10 +857,10 @@
 
   img {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
+    max-width: min(96vw, 1600px);
     max-height: 86vh;
-    object-fit: contain;
     border-radius: 12px;
   }
 }
