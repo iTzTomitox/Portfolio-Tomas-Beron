@@ -40,7 +40,6 @@ const VIDEOS = [
   { link: 'https://youtu.be/ISsZKv1RBIc', es: 'EMUBA Online · Evangelismo práctico', en: 'EMUBA Online · Practical evangelism', vertical: true },
   { link: 'https://youtu.be/CfNyrx1R2Ro', es: 'EMUBA · Activar a tu iglesia', en: 'EMUBA · Activate your church', vertical: true },
   { link: 'https://youtu.be/Fnao3shEQSI', es: 'EMUBA Online · Transformados por su presencia', en: 'EMUBA Online · Transformed by His presence', vertical: true },
-  { link: 'https://youtu.be/KwOAw-PgoHI', es: 'EMUBA Online · Predicar en redes', en: 'EMUBA Online · Preaching on social media', vertical: true },
   { link: 'https://youtu.be/FAKICvbq3J4', es: 'EMUBA Online · Apasionados por su Espíritu', en: 'EMUBA Online · Passionate for His Spirit', vertical: true },
   { link: 'https://youtu.be/0goXdC6s64I', es: 'EMUBA · PIMU, promo', en: 'EMUBA · PIMU, promo', vertical: true },
   { link: 'https://youtu.be/zJipzC2DG-g', es: 'EMUBA · PIMU, faltan 2 días', en: 'EMUBA · PIMU, 2 days to go', vertical: true },
