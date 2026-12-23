@@ -38,6 +38,8 @@ const POSTEOS = [
   { img: 'assets/img/posteos/altoque-08.png', es: 'Al Toque! · Oportunidades en el momento', en: 'Al Toque! · Opportunities right now', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-09.png', es: 'Al Toque! · Servicio SOS', en: 'Al Toque! · SOS service', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-10.png', es: 'Al Toque! · Todo lo que buscás', en: 'Al Toque! · Everything you are looking for', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-11.png', es: 'Al Toque! · ¿Necesitás ayuda en segundos? (rueda)', en: 'Al Toque! · Need help in seconds? (tire)', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/altoque-12.png', es: 'Al Toque! · ¿Necesitás ayuda en segundos? (puerta)', en: 'Al Toque! · Need help in seconds? (door)', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-01.png', es: 'Shell Mirvar · No te quedes a mitad', en: 'Shell Mirvar · Don’t stop halfway', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-02.png', es: 'Shell Mirvar · Gasolina de primera', en: 'Shell Mirvar · Premium fuel', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-03.png', es: 'Shell Mirvar · Tu parada es Mirvar', en: 'Shell Mirvar · Your stop is Mirvar', ancho: 1080, alto: 1080 },
