@@ -18,7 +18,7 @@ const FONDO_AREAS = [
     'tomas-camarografo-evento-800.webp', ytv('kMPOQ6Ibz3A'), yt('GO8OiVs0cPw'), ytv('jpXuoGgGlOg'),
     'le-papillon-campana-800.webp', ytv('hQOOQGpVY6Q'), yt('WLsqpoFEdYo'), ytv('elIlZPSYHtw'),
     'equipo-transmision-800.webp', ytv('bo8C1Wc6M0o'), yt('uamMeF7PSRY'), ytv('StFhgaCuvIM'),
-    'tomas-camara-escenario-800.webp', ytv('aNg3WeK9SX0'), yt('DTOsL6UOB3Y'), ytv('YNBZ7gRlfzY')],
+    'tomas-camara-escenario-800.webp', ytv('aNg3WeK9SX0'), yt('DTOsL6UOB3Y'), ytv('fU8zpI_OBuk')],
   // 03 · Desarrollo Full Stack
   ['asenware-web-800.webp', 'kairo-web-800.webp', 'federico-villarino-landing-800.webp', 'donramon-ecommerce-800.webp', 'ecommerce-backend-api-800.webp', 'nimat-solutions-web-800.webp', 'kairo-figma-vs-codigo-800.webp', 'federico-villarino-dispositivos-800.webp'],
   // 04 · Diseño gráfico
