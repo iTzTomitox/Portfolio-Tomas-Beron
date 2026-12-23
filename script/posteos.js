@@ -2,7 +2,7 @@
 //
 // Para sumar un posteo, copiá la imagen a assets/img/posteos/ y agregá una línea a la lista con:
 //   img:   la ruta de la imagen desde la raíz del sitio (por ejemplo 'assets/img/posteos/cliente-1.jpg')
-//   es/en: una descripción corta en español y en inglés (se usa como texto alternativo y como título)
+//   es/en: una descripción corta en español y en inglés (se usa como texto alternativo)
 //   link:  el link al posteo en Instagram (opcional; si está, la tarjeta lo abre en una pestaña nueva)
 //   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1440)
 //
@@ -57,13 +57,7 @@ const POSTEOS = [
     img.decoding = 'async';
     img.draggable = false;
     el.append(img);
-    if (title) {
-      const name = document.createElement('span');
-      name.className = 'reel__title';
-      name.setAttribute('aria-hidden', 'true');
-      name.textContent = title;
-      el.append(name);
-    }
+    // Sin título encima: los posteos ya traen su texto y se taparía
     return el;
   };
 
