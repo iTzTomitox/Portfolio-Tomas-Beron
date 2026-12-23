@@ -4,7 +4,7 @@
 //   img:   la ruta de la imagen desde la raíz del sitio (por ejemplo 'assets/img/posteos/cliente-1.jpg')
 //   es/en: una descripción corta en español y en inglés (se usa como texto alternativo y como título)
 //   link:  el link al posteo en Instagram (opcional; si está, la tarjeta lo abre en una pestaña nueva)
-//   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1350)
+//   ancho / alto: las medidas de la imagen en píxeles (opcional; si no están, se toma 1080 × 1440)
 //
 // Ejemplo:
 //   { img: 'assets/img/posteos/cliente-1.jpg', es: 'Cliente · Lanzamiento', en: 'Client · Launch', link: 'https://www.instagram.com/p/XXXXXXXXX/' },
@@ -12,6 +12,16 @@
 // Si la lista está vacía, la sección no se muestra.
 
 const POSTEOS = [
+  { img: 'assets/img/posteos/altoque-01.png', es: 'Al Toque! · Generá ingresos extra', en: 'Al Toque! · Earn extra income', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-02.png', es: 'Al Toque! · 3 pasos para tu próximo cliente', en: 'Al Toque! · 3 steps to your next client', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-03.png', es: 'Al Toque! · Trabajá cerca de casa', en: 'Al Toque! · Work close to home', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-04.png', es: 'Al Toque! · Una nueva forma de trabajar', en: 'Al Toque! · A new way to work', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-05.png', es: 'Al Toque! · Sumate a la comunidad', en: 'Al Toque! · Join the community', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-06.png', es: 'Al Toque! · Conectamos soluciones', en: 'Al Toque! · We connect solutions', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-07.png', es: 'Al Toque! · Personas que resuelven', en: 'Al Toque! · People who get things done', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-08.png', es: 'Al Toque! · Oportunidades en el momento', en: 'Al Toque! · Opportunities right now', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-09.png', es: 'Al Toque! · Servicio SOS', en: 'Al Toque! · SOS service', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/altoque-10.png', es: 'Al Toque! · Todo lo que buscás', en: 'Al Toque! · Everything you are looking for', ancho: 1080, alto: 1440 },
 ];
 
 (function () {
@@ -42,7 +52,7 @@ const POSTEOS = [
     img.src = new URL(p.img, siteRoot).href;
     img.alt = title;
     img.width = p.ancho || 1080;
-    img.height = p.alto || 1350;
+    img.height = p.alto || 1440;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.draggable = false;

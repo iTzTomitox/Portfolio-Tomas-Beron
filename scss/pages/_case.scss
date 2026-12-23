@@ -568,7 +568,7 @@
   box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.25);
 }
 
-// Carrusel de "Posteos de Instagram" (Diseño gráfico): mismas reglas que .reel, con tarjetas 4:5
+// Carrusel de "Posteos de Instagram" (Diseño gráfico): mismas reglas que .reel, con tarjetas 3:4
 .reel--posts .reel__item {
   flex-basis: clamp(200px, 22vw, 300px);
 }
@@ -582,7 +582,7 @@
 
   img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     pointer-events: none;
   }
