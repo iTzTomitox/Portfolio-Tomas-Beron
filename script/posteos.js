@@ -15,12 +15,13 @@
 // Si la lista está vacía, la sección no se muestra.
 
 // Cuentas: cada posteo va dentro de un marco de posteo de Instagram con la foto y el nombre de su cuenta.
-// La cuenta sale del comienzo del nombre de la imagen (retoma-..., altoque-..., shell-mirvar-...),
+// La cuenta sale del comienzo del nombre de la imagen (retoma-..., altoque-..., shell-mirvar-..., kuchabicho-...),
 // o del campo cuenta: 'clave' en la línea del posteo.
 const CUENTAS = {
   retoma: { nombre: 'Retoma.App', foto: 'assets/img/posteos/avatar-retoma.png' },
   altoque: { nombre: 'al_toqueapp', foto: 'assets/img/posteos/avatar-altoque.png' },
   'shell-mirvar': { nombre: 'mirvarshell', foto: 'assets/img/posteos/avatar-shell-mirvar.png' },
+  kuchabicho: { nombre: 'kuchabicho', foto: 'assets/img/posteos/avatar-kuchabicho.png' },
 };
 
 const POSTEOS = [
@@ -40,6 +41,8 @@ const POSTEOS = [
   { img: 'assets/img/posteos/altoque-10.png', es: 'Al Toque! · Todo lo que buscás', en: 'Al Toque! · Everything you are looking for', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-11.png', es: 'Al Toque! · ¿Necesitás ayuda en segundos? (rueda)', en: 'Al Toque! · Need help in seconds? (tire)', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/altoque-12.png', es: 'Al Toque! · ¿Necesitás ayuda en segundos? (puerta)', en: 'Al Toque! · Need help in seconds? (door)', ancho: 1080, alto: 1080 },
+  { img: 'assets/img/posteos/shell-mirvar-abril-09.png', es: 'Shell Mirvar · Beneficios de abril (carrusel)', en: 'Shell Mirvar · April deals (carousel)', ancho: 1080, alto: 1440,
+    laminas: ['assets/img/posteos/shell-mirvar-abril-01.png', 'assets/img/posteos/shell-mirvar-abril-02.png', 'assets/img/posteos/shell-mirvar-abril-03.png', 'assets/img/posteos/shell-mirvar-abril-04.png', 'assets/img/posteos/shell-mirvar-abril-05.png', 'assets/img/posteos/shell-mirvar-abril-06.png', 'assets/img/posteos/shell-mirvar-abril-07.png', 'assets/img/posteos/shell-mirvar-abril-08.png', 'assets/img/posteos/shell-mirvar-abril-10.png'] },
   { img: 'assets/img/posteos/shell-mirvar-01.png', es: 'Shell Mirvar · No te quedes a mitad', en: 'Shell Mirvar · Don’t stop halfway', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-02.png', es: 'Shell Mirvar · Gasolina de primera', en: 'Shell Mirvar · Premium fuel', ancho: 1080, alto: 1080 },
   { img: 'assets/img/posteos/shell-mirvar-03.png', es: 'Shell Mirvar · Tu parada es Mirvar', en: 'Shell Mirvar · Your stop is Mirvar', ancho: 1080, alto: 1080 },
@@ -62,6 +65,12 @@ const POSTEOS = [
   { img: 'assets/img/posteos/shell-mirvar-18.png', es: 'Shell Mirvar · Más que una estación', en: 'Shell Mirvar · More than a station', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/shell-mirvar-19.png', es: 'Shell Mirvar · Potenciá tu moto', en: 'Shell Mirvar · Power up your motorbike', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/shell-mirvar-20.png', es: 'Shell Mirvar · Todo lo que ganás (abril)', en: 'Shell Mirvar · Everything you get (April)', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/kuchabicho-01.png', es: 'Kuchabicho · Tu gimnasio, sin invitados indeseados', en: 'Kuchabicho · Your gym, without unwanted guests', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/kuchabicho-02.png', es: 'Kuchabicho · Vendés o alquilás, fumigá primero', en: 'Kuchabicho · Selling or renting? Fumigate first', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/kuchabicho-03.png', es: 'Kuchabicho · Revisá tu hotel en 4 pasos', en: 'Kuchabicho · Check your hotel in 4 steps', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/kuchabicho-04.png', es: 'Kuchabicho · Revisá tu hotel en 3 pasos', en: 'Kuchabicho · Check your hotel in 3 steps', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/kuchabicho-05.png', es: 'Kuchabicho · Lo que más hacés mal', en: 'Kuchabicho · What you get wrong the most', ancho: 1080, alto: 1440 },
+  { img: 'assets/img/posteos/kuchabicho-06.png', es: 'Kuchabicho · Cuánto dura cada tratamiento', en: 'Kuchabicho · How long each treatment lasts', ancho: 1080, alto: 1440 },
 ];
 
 (function () {
