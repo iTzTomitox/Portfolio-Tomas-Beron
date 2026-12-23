@@ -1,4 +1,4 @@
-// Posteos de la sección "Posteos de Instagram" de la página de Diseño gráfico (ES y EN).
+// Posteos de la sección "Contenido para redes" de la página de Diseño gráfico (ES y EN).
 //
 // Para sumar un posteo, copiá la imagen a assets/img/posteos/ y agregá una línea a la lista con:
 //   img:   la ruta de la imagen desde la raíz del sitio (por ejemplo 'assets/img/posteos/cliente-1.jpg')
@@ -219,7 +219,7 @@ const POSTEOS = [
   track.tabIndex = 0;
   track.setAttribute('role', 'region');
   track.setAttribute('aria-roledescription', en ? 'carousel' : 'carrusel');
-  track.setAttribute('aria-label', en ? 'Instagram posts' : 'Posteos de Instagram');
+  track.setAttribute('aria-label', en ? 'Social media content' : 'Contenido para redes');
 
   const copies = loop ? 3 : 1;
   const cards = [];
