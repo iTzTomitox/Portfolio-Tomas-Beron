@@ -230,12 +230,28 @@
     color: var(--text);
     border-color: var(--line-strong);
   }
+
+  // Al pasar el mouse cada logo toma el color de su marca
+  &--landking:hover {
+    color: #0089d0;
+  }
+
+  &--shell:hover {
+    .brand__mark {
+      color: #fbce07;
+    }
+
+    .brand__word {
+      color: #dd1d21;
+    }
+  }
 }
 
 .brand__mark {
   width: 40px;
   height: 40px;
   flex: none;
+  transition: color 0.3s var(--ease);
 }
 
 .brand__word {
@@ -243,6 +259,7 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+  transition: color 0.3s var(--ease);
 
   &--wide {
     letter-spacing: 0.08em;
@@ -255,6 +272,7 @@
   width: 100%;
   max-width: 200px;
   background-color: currentColor;
+  transition: background-color 0.3s var(--ease);
   -webkit-mask-position: center;
   mask-position: center;
   -webkit-mask-repeat: no-repeat;
