@@ -255,7 +255,13 @@
       fill: #ffd500;
     }
 
-    // En reposo la concha va en un solo color: el borde con el color del texto y el interior calado
+    .brand__word {
+      color: #ed1c24;
+    }
+  }
+}
+
+// En reposo la concha va en un solo color: el borde con el color del texto y el interior calado
 .brand__shell-out {
   fill: currentColor;
   transition: fill 0.3s var(--ease);
@@ -264,12 +270,6 @@
 .brand__shell-in {
   fill: var(--surface);
   transition: fill 0.3s var(--ease);
-}
-
-.brand__word {
-      color: #ed1c24;
-    }
-  }
 }
 
 .brand__mark {
