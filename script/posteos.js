@@ -18,9 +18,9 @@
 // La cuenta sale del comienzo del nombre de la imagen (retoma-..., altoque-..., shell-mirvar-...),
 // o del campo cuenta: 'clave' en la línea del posteo.
 const CUENTAS = {
-  retoma: { nombre: 'Retomá', foto: 'assets/img/posteos/avatar-retoma.png' },
-  altoque: { nombre: 'Al Toque!', foto: 'assets/img/posteos/avatar-altoque.png' },
-  'shell-mirvar': { nombre: 'Shell Mirvar', foto: 'assets/img/posteos/avatar-shell-mirvar.png' },
+  retoma: { nombre: 'Retoma.App', foto: 'assets/img/posteos/avatar-retoma.png' },
+  altoque: { nombre: 'al_toqueapp', foto: 'assets/img/posteos/avatar-altoque.png' },
+  'shell-mirvar': { nombre: 'mirvarshell', foto: 'assets/img/posteos/avatar-shell-mirvar.png' },
 };
 
 const POSTEOS = [
