@@ -1,5 +1,5 @@
 // Fondo de "Lo que hago" en el inicio (ES y EN): al pasar por cada área aparece detrás, con poca opacidad,
-// un carrusel con proyectos de esa área. En celular (sin hover) se activa el área que queda en el medio de la pantalla.
+// un carrusel con proyectos de esa área. Solo en pantallas con mouse: en celular y tablet no aparece, así queda más limpio.
 // Con "reducir movimiento" el carrusel queda quieto.
 //
 // Las imágenes de cada área van en orden en la lista de abajo (rutas desde assets/img/). En Producción audiovisual
@@ -26,6 +26,8 @@ const FONDO_AREAS = [
 ];
 
 (function () {
+  // Solo con mouse (hover): en celular y tablet no hay fondo
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const list = document.querySelector('.area-list');
   if (!list) return;
   const rows = [...list.querySelectorAll('.area-row')];
@@ -91,22 +93,10 @@ const FONDO_AREAS = [
     section.classList.toggle('areas--on', i >= 0);
   };
 
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (canHover) {
-    rows.forEach((row, i) => {
-      row.addEventListener('mouseenter', () => activate(i));
-      row.addEventListener('focus', () => activate(i));
-    });
-    list.addEventListener('mouseleave', () => activate(-1));
-    list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget)) activate(-1); });
-  } else if ('IntersectionObserver' in window) {
-    // Celular: se activa el área que pasa por el medio de la pantalla
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) activate(rows.indexOf(e.target));
-        else if (rows.indexOf(e.target) === active) activate(-1);
-      });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    rows.forEach((r) => io.observe(r));
-  }
+  rows.forEach((row, i) => {
+    row.addEventListener('mouseenter', () => activate(i));
+    row.addEventListener('focus', () => activate(i));
+  });
+  list.addEventListener('mouseleave', () => activate(-1));
+  list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget)) activate(-1); });
 })();
