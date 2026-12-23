@@ -26,6 +26,8 @@ const CUENTAS = {
 const POSTEOS = [
   { img: 'assets/img/posteos/retoma-carrusel-1.png', es: 'Retomá · Te guardé el lugar (carrusel)', en: 'Retomá · I saved your spot (carousel)', ancho: 1440, alto: 1440,
     laminas: ['assets/img/posteos/retoma-carrusel-2.png', 'assets/img/posteos/retoma-carrusel-3.png', 'assets/img/posteos/retoma-carrusel-4.png', 'assets/img/posteos/retoma-carrusel-5.png'] },
+  { img: 'assets/img/posteos/altoque-amigo-1.png', es: 'Al Toque! · ¿Tenés un amigo emprendedor? (carrusel)', en: 'Al Toque! · Got an entrepreneur friend? (carousel)', ancho: 1080, alto: 1440,
+    laminas: ['assets/img/posteos/altoque-amigo-2.png', 'assets/img/posteos/altoque-amigo-3.png', 'assets/img/posteos/altoque-amigo-4.png', 'assets/img/posteos/altoque-amigo-5.png'] },
   { img: 'assets/img/posteos/altoque-01.png', es: 'Al Toque! · Generá ingresos extra', en: 'Al Toque! · Earn extra income', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-02.png', es: 'Al Toque! · 3 pasos para tu próximo cliente', en: 'Al Toque! · 3 steps to your next client', ancho: 1080, alto: 1440 },
   { img: 'assets/img/posteos/altoque-03.png', es: 'Al Toque! · Trabajá cerca de casa', en: 'Al Toque! · Work close to home', ancho: 1080, alto: 1440 },
