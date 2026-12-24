@@ -382,13 +382,11 @@ a.work-card:hover h3::after {
     padding-top: 0;
   }
 
-  // Experiencia: empresa con su logo grande a la izquierda, fechas a la derecha
+  // Experiencia: logo y nombre de la empresa en una línea a la izquierda, fechas a la derecha
   &__org {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
-    padding-top: 6px;
   }
 
   &__org-name {
@@ -397,13 +395,13 @@ a.work-card:hover h3::after {
   }
 
   &__logo--lg {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
 
     img {
-      width: 44px;
-      height: 44px;
+      width: 30px;
+      height: 30px;
     }
   }
 
@@ -413,22 +411,7 @@ a.work-card:hover h3::after {
 
   @media (max-width: 760px) {
     &__org {
-      flex-direction: row-reverse;
-      justify-content: flex-end;
-      align-items: center;
       order: -2;
-      padding-top: 0;
-    }
-
-    &__logo--lg {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-
-      img {
-        width: 32px;
-        height: 32px;
-      }
     }
 
     &__when--end {
@@ -451,6 +434,14 @@ a.work-card:hover h3::after {
       order: -2;
       padding-top: 0;
     }
+  }
+}
+
+.rows--org .row {
+  grid-template-columns: 220px 1fr 200px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
   }
 }
 
