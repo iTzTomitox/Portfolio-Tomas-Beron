@@ -98,4 +98,18 @@
     <lastmod>2026-11-10</lastmod>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://portfolio-tomas-beron.vercel.app/pages/le-papillon.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-tomas-beron.vercel.app/pages/le-papillon.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-tomas-beron.vercel.app/en/pages/le-papillon.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-tomas-beron.vercel.app/en/pages/le-papillon.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-tomas-beron.vercel.app/pages/le-papillon.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-tomas-beron.vercel.app/en/pages/le-papillon.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>
