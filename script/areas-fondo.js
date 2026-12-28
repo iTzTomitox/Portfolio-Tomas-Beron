@@ -16,7 +16,7 @@ const FONDO_AREAS = [
   [
     ['compra-gamer-rediseno-800.webp', 'fondo/web-aesthe-servicios.webp', 'fondo/web-vpgroup-inicio.webp', 'deep-work-app-800.webp', 'fondo/web-axosense-productos.webp', 'menu-shell-miniatura-800.webp', 'fondo/web-retoma-miniatura.webp'],
     ['fondo/web-vpgroup-macbook-concierto.webp', 'fondo/web-aesthe-nosotros.webp', 'axosense-mobile-800.webp', 'fondo/web-deep-work-miniatura.webp', 'fondo/web-vpgroup-beneficios.webp', 'fondo/web-compra-gamer-pantalla.webp', 'le-papillon-sitio-800.webp'],
-    ['aesthe-home-800.webp', 'fondo/web-axosense-nosotros.webp', 'vp-group-macbook-800.webp', 'fondo/web-aesthe-testimonios.webp', 'fondo/web-vpgroup-mobile.webp', 'fondo/web-compra-gamer-angulo.webp', 'fondo/web-axosense-porque.webp'],
+    ['aesthe-home-800.webp', 'fondo/web-axosense-nosotros.webp', 'vp-group-macbook-800.webp', 'fondo/web-aesthe-testimonios.webp', 'fondo/web-vpgroup-mobile.webp', 'fondo/web-axosense-porque.webp'],
     ['axosense-landing-800.webp', 'fondo/web-vpgroup-nosotros.webp', 'aesthe-mobile-800.webp', 'fondo/web-axosense-newsletter.webp', 'fondo/web-aesthe-miniatura.webp', 'fondo/web-vpgroup-macbook-festival.webp', 'fondo/web-aesthe-por-que.webp', 'fondo/web-axosense-miniatura.webp'],
   ],
   // 02 · Producción audiovisual: fotos y portadas de los videos
@@ -30,8 +30,8 @@ const FONDO_AREAS = [
   [
     ['kairo-web-800.webp', 'fondo/web-federico-servicios.webp', 'donramon-ecommerce-800.webp', 'ecommerce-backend-api-800.webp', 'asenware-web-800.webp', 'fondo/web-donramon-mobile.webp'],
     ['federico-villarino-landing-800.webp', 'fondo/web-donramon-inicio.webp', 'nimat-solutions-web-800.webp', 'fondo/web-kairo-proyectos.webp', 'fondo/web-full-stack-portfolio.webp', 'federico-villarino-dispositivos-800.webp'],
-    ['fondo/web-donramon-catalogo.webp', 'kairo-figma-vs-codigo-800.webp', 'fondo/web-federico-resenas.webp', 'nimat-solutions-macbook-800.webp', 'portfolio-mockup-800.webp', 'fondo/web-federico-mobile.webp'],
-    ['donramon-macbook-800.webp', 'federico-villarino-mockups-800.webp', 'fondo/web-kairo-miniatura.webp', 'fondo/web-federico-contacto.webp', 'fondo/web-donramon-producto.webp', 'federico-villarino-macbook-800.webp'],
+    ['fondo/web-donramon-catalogo.webp', 'fondo/web-kairo-nosotros.webp', 'fondo/web-federico-resenas.webp', 'nimat-solutions-macbook-800.webp', 'portfolio-mockup-800.webp', 'fondo/web-federico-mobile.webp'],
+    ['donramon-macbook-800.webp', 'federico-villarino-mockups-800.webp', 'fondo/web-kairo-contacto.webp', 'fondo/web-federico-contacto.webp', 'fondo/web-donramon-producto.webp', 'federico-villarino-macbook-800.webp'],
   ],
   // 04 · Diseño gráfico: manual de marca, posteos, campañas y mockups
   [
