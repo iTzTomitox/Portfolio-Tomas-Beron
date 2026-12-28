@@ -3,7 +3,8 @@
 // Con "reducir movimiento" el carrusel queda quieto.
 //
 // Cada área tiene cuatro filas, una por cada área de la lista, y cada fila lleva sus propias imágenes (rutas desde
-// assets/img/). Ninguna imagen se repite: ni dentro de un área, ni entre áreas, ni con la foto de la derecha de cada área.
+// assets/img/). Ninguna imagen se repite dentro de un área ni con las fotos de la derecha. Los mockups de páginas web van
+// también en Product Design UX/UI, y todos los mockups son de pantalla completa (sin collages con márgenes).
 // Cada fila tiene que ser más ancha que la pantalla, así no se ve la misma imagen dos veces a la vez (6 o 7 por fila).
 // En Producción audiovisual también van las portadas de YouTube: yt('ID') para un video horizontal y ytv('ID') para uno vertical.
 // El fondo cubre toda la lista, desde la línea de arriba de la primera área hasta la última línea.
@@ -12,12 +13,12 @@ const yt = (id) => 'https://i.ytimg.com/vi/' + id + '/hq720.jpg';
 const ytv = (id) => 'https://i.ytimg.com/vi/' + id + '/oardefault.jpg';
 
 const FONDO_AREAS = [
-  // 01 · Product Design UX/UI: pantallas, secciones de sitios y mockups de diseño
+  // 01 · Product Design UX/UI: pantallas, secciones de sitios y todos los mockups de páginas web
   [
-    ['compra-gamer-rediseno-800.webp', 'fondo/web-aesthe-servicios.webp', 'fondo/web-vpgroup-inicio.webp', 'deep-work-app-800.webp', 'fondo/web-axosense-productos.webp', 'menu-shell-miniatura-800.webp', 'fondo/web-retoma-miniatura.webp'],
-    ['fondo/web-vpgroup-macbook-concierto.webp', 'fondo/web-aesthe-nosotros.webp', 'axosense-mobile-800.webp', 'fondo/web-deep-work-miniatura.webp', 'fondo/web-vpgroup-beneficios.webp', 'fondo/web-compra-gamer-pantalla.webp', 'fondo/web-le-papillon-sitio.webp'],
-    ['aesthe-home-800.webp', 'fondo/web-axosense-nosotros.webp', 'vp-group-macbook-800.webp', 'fondo/web-aesthe-testimonios.webp', 'fondo/web-vpgroup-mobile.webp', 'fondo/web-axosense-porque.webp'],
-    ['axosense-landing-800.webp', 'fondo/web-vpgroup-nosotros.webp', 'aesthe-mobile-800.webp', 'fondo/web-axosense-newsletter.webp', 'fondo/web-aesthe-miniatura.webp', 'fondo/web-vpgroup-macbook-festival.webp', 'fondo/web-aesthe-por-que.webp', 'fondo/web-axosense-miniatura.webp'],
+    ['compra-gamer-rediseno-800.webp', 'fondo/web-aesthe-servicios.webp', 'le-papillon-macbook-800.webp', 'fondo/web-vpgroup-inicio.webp', 'deep-work-app-800.webp', 'fondo/mock-federico-tablet.webp', 'fondo/web-axosense-productos.webp', 'menu-shell-miniatura-800.webp', 'fondo/web-retoma-miniatura.webp', 'donramon-macbook-800.webp'],
+    ['fondo/web-vpgroup-macbook-concierto.webp', 'fondo/web-aesthe-nosotros.webp', 'fondo/mock-kairo-laptop.webp', 'axosense-mobile-800.webp', 'fondo/web-deep-work-miniatura.webp', 'federico-villarino-macbook-800.webp', 'fondo/web-vpgroup-beneficios.webp', 'fondo/web-compra-gamer-pantalla.webp', 'fondo/web-le-papillon-sitio.webp', 'fondo/mock-federico-celular-servicios.webp'],
+    ['aesthe-home-800.webp', 'fondo/web-axosense-nosotros.webp', 'nimat-solutions-macbook-800.webp', 'vp-group-macbook-800.webp', 'fondo/web-aesthe-testimonios.webp', 'fondo/mock-federico-dispositivos.webp', 'fondo/web-vpgroup-mobile.webp', 'portfolio-mockup-800.webp', 'fondo/web-axosense-porque.webp', 'fondo/mock-federico-celular-sobre-mi.webp'],
+    ['axosense-landing-800.webp', 'fondo/web-vpgroup-nosotros.webp', 'fondo/web-full-stack-portfolio.webp', 'aesthe-mobile-800.webp', 'fondo/web-axosense-newsletter.webp', 'fondo/web-aesthe-miniatura.webp', 'fondo/web-vpgroup-macbook-festival.webp', 'fondo/mock-federico-tablet-contacto.webp', 'fondo/web-aesthe-por-que.webp', 'fondo/mock-federico-laptop.webp', 'fondo/web-axosense-miniatura.webp'],
   ],
   // 02 · Producción audiovisual: fotos y portadas de los videos
   [
@@ -29,9 +30,9 @@ const FONDO_AREAS = [
   // 03 · Desarrollo Full Stack: sitios programados, secciones, vistas en celular y mockups
   [
     ['kairo-web-800.webp', 'fondo/web-federico-servicios.webp', 'donramon-ecommerce-800.webp', 'ecommerce-backend-api-800.webp', 'asenware-web-800.webp', 'fondo/web-donramon-mobile.webp'],
-    ['federico-villarino-landing-800.webp', 'fondo/web-donramon-inicio.webp', 'nimat-solutions-web-800.webp', 'fondo/web-kairo-proyectos.webp', 'fondo/web-full-stack-portfolio.webp', 'federico-villarino-dispositivos-800.webp'],
+    ['federico-villarino-landing-800.webp', 'fondo/web-donramon-inicio.webp', 'nimat-solutions-web-800.webp', 'fondo/web-kairo-proyectos.webp', 'fondo/web-full-stack-portfolio.webp', 'fondo/mock-federico-tablet-contacto.webp'],
     ['fondo/web-donramon-catalogo.webp', 'fondo/web-kairo-nosotros.webp', 'fondo/web-federico-resenas.webp', 'nimat-solutions-macbook-800.webp', 'portfolio-mockup-800.webp', 'fondo/web-federico-mobile.webp'],
-    ['donramon-macbook-800.webp', 'federico-villarino-mockups-800.webp', 'fondo/web-kairo-contacto.webp', 'fondo/web-federico-contacto.webp', 'fondo/web-donramon-producto.webp', 'federico-villarino-macbook-800.webp'],
+    ['donramon-macbook-800.webp', 'fondo/mock-federico-celular-sobre-mi.webp', 'fondo/web-kairo-contacto.webp', 'fondo/web-federico-contacto.webp', 'fondo/web-donramon-producto.webp', 'federico-villarino-macbook-800.webp'],
   ],
   // 04 · Diseño gráfico: manual de marca, posteos, campañas y mockups
   [
