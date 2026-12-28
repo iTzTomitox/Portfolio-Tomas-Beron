@@ -15,7 +15,7 @@ const FONDO_AREAS = [
   // 01 · Product Design UX/UI: pantallas, secciones de sitios y mockups de diseño
   [
     ['compra-gamer-rediseno-800.webp', 'fondo/web-aesthe-servicios.webp', 'fondo/web-vpgroup-inicio.webp', 'deep-work-app-800.webp', 'fondo/web-axosense-productos.webp', 'menu-shell-miniatura-800.webp', 'fondo/web-retoma-miniatura.webp'],
-    ['fondo/web-vpgroup-macbook-concierto.webp', 'fondo/web-aesthe-nosotros.webp', 'axosense-mobile-800.webp', 'fondo/web-deep-work-miniatura.webp', 'fondo/web-vpgroup-beneficios.webp', 'fondo/web-compra-gamer-pantalla.webp', 'le-papillon-sitio-800.webp'],
+    ['fondo/web-vpgroup-macbook-concierto.webp', 'fondo/web-aesthe-nosotros.webp', 'axosense-mobile-800.webp', 'fondo/web-deep-work-miniatura.webp', 'fondo/web-vpgroup-beneficios.webp', 'fondo/web-compra-gamer-pantalla.webp', 'fondo/web-le-papillon-sitio.webp'],
     ['aesthe-home-800.webp', 'fondo/web-axosense-nosotros.webp', 'vp-group-macbook-800.webp', 'fondo/web-aesthe-testimonios.webp', 'fondo/web-vpgroup-mobile.webp', 'fondo/web-axosense-porque.webp'],
     ['axosense-landing-800.webp', 'fondo/web-vpgroup-nosotros.webp', 'aesthe-mobile-800.webp', 'fondo/web-axosense-newsletter.webp', 'fondo/web-aesthe-miniatura.webp', 'fondo/web-vpgroup-macbook-festival.webp', 'fondo/web-aesthe-por-que.webp', 'fondo/web-axosense-miniatura.webp'],
   ],
