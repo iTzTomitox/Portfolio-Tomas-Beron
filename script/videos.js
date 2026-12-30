@@ -44,6 +44,7 @@ const VIDEOS = [
   { link: 'https://youtu.be/0goXdC6s64I', es: 'EMUBA · PIMU, promo', en: 'EMUBA · PIMU, promo', vertical: true },
   { link: 'https://youtu.be/zJipzC2DG-g', es: 'EMUBA · PIMU, faltan 2 días', en: 'EMUBA · PIMU, 2 days to go', vertical: true },
   { link: 'https://youtu.be/elIlZPSYHtw', es: 'One Piece · Póster animado (fan art)', en: 'One Piece · Animated poster (fan art)', vertical: true },
+  { link: 'https://youtube.com/shorts/oOocwiuVXN0', es: 'Resident Evil Village · Fotomontaje (fan art)', en: 'Resident Evil Village · Photo composite (fan art)', vertical: true, poster: 'assets/img/resident-evil-village-poster.webp' },
   { link: 'https://youtu.be/9ngrdAdD9bk', es: 'Landking y Kama · Video institucional', en: 'Landking & Kama · Corporate video' },
   { link: 'https://youtu.be/vk2_PI9sqCI', es: 'Landking · Concesionarias 2026', en: 'Landking · Dealerships 2026' },
   { link: 'https://youtu.be/GO8OiVs0cPw', es: 'AlToque · Video comparativo', en: 'AlToque · Comparison video' },
