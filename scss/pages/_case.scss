@@ -486,6 +486,15 @@
   opacity: 1;
 }
 
+// Video propio (archivo del sitio, no de YouTube), como el de IA de Kama
+.video--file video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 // Página de gracias después de enviar el formulario
 .thanks {
   min-height: 70vh;
